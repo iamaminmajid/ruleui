@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, type ComponentType, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Button, CodeBlock, Cursor, Dialog, Figure, FilterPills, Footer, Header, Label, Row, RowList, SectionHead, Tabs, Tag, TextLink,
@@ -22,6 +22,9 @@ function Picture() {
     </svg>
   );
 }
+
+// Every file in demo/sections is one demo section. The file name sets the order.
+const SECTIONS = Object.entries(import.meta.glob<{ default: ComponentType }>("./sections/*.tsx", { eager: true }));
 
 function App() {
   const [look, setLook] = useState(() => new URLSearchParams(location.search).get("look") === "ink" ? "ink" : "paper");
@@ -110,6 +113,7 @@ function App() {
             </div>
           </SectionHead>
         </section>
+        {SECTIONS.map(([file, { default: Section }]) => <Section key={file} />)}
       </main>
       <Footer className="end"><span>Light UI</span><a href="#top">↑ back to top</a></Footer>
 
