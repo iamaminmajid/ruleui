@@ -1,0 +1,70 @@
+/* Presets. Put data-lui="paper" or data-lui="ink" on <html> or any wrapper. Paper is the default.
+   Override any --lui-* variable to adjust a look. */
+:root,
+[data-lui="paper"] {
+  --lui-bg: #fafafa;
+  --lui-surface: #fff;
+  --lui-fg: #111;
+  --lui-body: #333;
+  --lui-quiet: #666;
+  --lui-quiet-on-fg: #a8a8a8;
+  --lui-muted-fill: #f1f1f1;
+  --lui-line: #e3e3e3;
+  --lui-control-line: #d4d4d4;
+  --lui-header-line: #111;
+  --lui-backdrop: rgba(17, 17, 17, .55);
+
+  --lui-font-sans: "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --lui-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --lui-label-size: 13px;
+  --lui-heading-weight: 500;
+  --lui-heading-tracking: -.045em;
+  --lui-title-weight: 500;
+  --lui-title-tracking: -.02em;
+  --lui-brand-weight: 600;
+  --lui-brand-size: 16px;
+  --lui-brand-tracking: -.01em;
+
+  --lui-tag-radius: 99px;
+  --lui-section-label-width: 220px;
+  --lui-section-gap: 40px;
+  --lui-section-label-rule: 0px;
+  --lui-section-label-pad: 0px;
+  --lui-lift: 3px;
+  --lui-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+[data-lui="ink"] {
+  --lui-bg: #fff;
+  --lui-surface: #fff;
+  --lui-fg: #000;
+  --lui-body: #333;
+  --lui-quiet: #666;
+  --lui-quiet-on-fg: #a8a8a8;
+  --lui-muted-fill: #f1f1f1;
+  --lui-line: #e6e6e6;
+  --lui-control-line: #c4c4c4;
+  --lui-header-line: #e6e6e6;
+  --lui-backdrop: rgba(0, 0, 0, .55);
+
+  --lui-label-size: 12px;
+  --lui-heading-weight: 600;
+  --lui-title-weight: 600;
+  --lui-title-tracking: -.03em;
+  --lui-brand-weight: 700;
+  --lui-brand-size: 18px;
+  --lui-brand-tracking: -.03em;
+
+  --lui-tag-radius: 0px;
+  --lui-section-label-width: 200px;
+  --lui-section-gap: 24px;
+  --lui-section-label-rule: 1px;
+  --lui-section-label-pad: 14px;
+}
+
+[data-lui] {
+  background: var(--lui-bg);
+  color: var(--lui-fg);
+  font-family: var(--lui-font-sans);
+  -webkit-font-smoothing: antialiased;
+}

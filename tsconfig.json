@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "paths": { "light-ui": ["./src/index.ts"], "light-ui/styles.css": ["./src/styles.css"] },
+    "types": ["react", "react-dom", "node", "vite/client"]
+  },
+  "include": ["src", "demo", "tests", "playwright.config.ts"]
+}
