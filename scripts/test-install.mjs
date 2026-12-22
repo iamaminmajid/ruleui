@@ -8,6 +8,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
+// LUI_PORT keeps runs in different worktrees apart.
+const base = Number(process.env.LUI_PORT ?? 5199) + 100;
 const run = promisify(execFile);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const work = mkdtempSync(join(tmpdir(), "library-install-"));
@@ -27,10 +29,10 @@ export default function Demo() {
 
 const apps = {
   next: {
-    port: 5301,
+    port: base,
     deps: ["next", "react", "react-dom", "typescript", "@types/react", "@types/node"],
     build: ["next", "build"],
-    start: ["next", "start", "-p", "5301"],
+    start: ["next", "start", "-p", String(base)],
     files: {
       "app/demo.tsx": demo,
       "app/layout.tsx": `import "${name}/styles.css";
@@ -43,10 +45,10 @@ export default function Page() { return <><Header brand="App" linkAs={Link} link
     },
   },
   vite: {
-    port: 5302,
+    port: base + 1,
     deps: ["vite", "@vitejs/plugin-react", "react", "react-dom", "typescript", "@types/react", "@types/react-dom"],
     build: ["vite", "build"],
-    start: ["vite", "preview", "--port", "5302", "--strictPort"],
+    start: ["vite", "preview", "--port", String(base + 1), "--strictPort"],
     files: {
       "index.html": `<!DOCTYPE html><html lang="en" data-lui="ink"><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>`,
       "demo.tsx": demo,
