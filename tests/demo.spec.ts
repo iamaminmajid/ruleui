@@ -142,9 +142,9 @@ test("reduced motion turns off movement", async ({ page }) => {
   await expect(page.locator(".lui-dialog__panel")).toHaveCSS("animation-name", "none");
 });
 
-test("touch screens keep the normal cursor", async ({ browser }) => {
+test("touch screens keep the normal cursor", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
-  await page.goto("http://localhost:5199/");
+  await page.goto(baseURL!);
   await expect(page.getByRole("heading", { name: "Light UI." })).toBeVisible();
   await expect(page.locator("html")).not.toHaveClass(/lui-cursor-on/);
 });

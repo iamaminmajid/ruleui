@@ -7,7 +7,7 @@ const src = (file: string) => fileURLToPath(new URL(`../src/${file}`, import.met
 export default defineConfig({
   plugins: [react()],
   build: { outDir: "../demo-dist", emptyOutDir: true },
-  server: { port: 5199, strictPort: true },
+  server: { port: Number(process.env.LUI_PORT ?? 5199), strictPort: true },
   // Same import paths a site uses, pointed at the source.
   resolve: {
     alias: [
