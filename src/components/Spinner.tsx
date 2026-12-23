@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
@@ -8,11 +8,11 @@ export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chi
 }
 
 /** Blinking terminal block. Takes the size and color of the text around it, so it also fits in a Button. */
-export function Spinner({ label = "Loading", hideLabel, className, ...rest }: SpinnerProps) {
+export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner({ label = "Loading", hideLabel, className, ...rest }, ref) {
   return (
-    <span role="status" className={cx(cls("spinner"), className)} {...rest}>
+    <span ref={ref} role="status" className={cx(cls("spinner"), className)} {...rest}>
       <span className={cls("spinner__block")} aria-hidden="true" />
       <span className={cls(hideLabel ? "spinner__hidden" : "spinner__label")}>{label}</span>
     </span>
   );
-}
+});

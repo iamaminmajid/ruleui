@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface FigureProps extends HTMLAttributes<HTMLElement> {
@@ -9,9 +9,9 @@ export interface FigureProps extends HTMLAttributes<HTMLElement> {
   framed?: boolean;
 }
 
-export function Figure({ caption, number, framed, className, children, ...rest }: FigureProps) {
+export const Figure = forwardRef<HTMLElement, FigureProps>(function Figure({ caption, number, framed, className, children, ...rest }, ref) {
   return (
-    <figure className={cx(cls("figure", framed && "figure--framed"), className)} {...rest}>
+    <figure ref={ref} className={cx(cls("figure", framed && "figure--framed"), className)} {...rest}>
       {children}
       <figcaption className={cls("figure__caption")}>
         {number !== undefined && `fig. ${number} · `}
@@ -19,4 +19,4 @@ export function Figure({ caption, number, framed, className, children, ...rest }
       </figcaption>
     </figure>
   );
-}
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 import { raiseCursor } from "../raise-cursor.js";
 
@@ -36,17 +36,17 @@ export function toast(message: ReactNode, options: ToastOptions = {}) {
   return () => remove(id);
 }
 
-export interface ToasterProps {
+export interface ToasterProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "popover" | "role"> {
   closeLabel?: string;
-  className?: string;
 }
 
 /**
  * Put one on the page, then call toast() from anywhere. It sits above dialogs, but the browser keeps
  * the page behind an open dialog out of reach, so its buttons only work once the dialog is closed.
  */
-export function Toaster({ closeLabel = "Dismiss", className }: ToasterProps) {
+export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster({ closeLabel = "Dismiss", className, ...rest }, ref) {
   const layer = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => layer.current!, []);
   const shown = useSyncExternalStore(subscribe, () => items, () => NONE);
   const newest = shown.at(-1)?.id ?? 0;
 
@@ -63,11 +63,11 @@ export function Toaster({ closeLabel = "Dismiss", className }: ToasterProps) {
   }, [newest]);
 
   return (
-    <div ref={layer} popover="manual" role="status" aria-atomic="false" className={cx(cls("toaster"), className)}>
+    <div {...rest} ref={layer} popover="manual" role="status" aria-atomic="false" className={cx(cls("toaster"), className)}>
       {shown.map((t) => <Toast key={t.id} item={t} closeLabel={closeLabel} />)}
     </div>
   );
-}
+});
 
 function Toast({ item, closeLabel }: { item: Item; closeLabel: string }) {
   const { id, message, action, duration = 6000 } = item;

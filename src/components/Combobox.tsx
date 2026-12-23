@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from "react";
 import { useAnchored } from "../anchored.js";
 import { cls, cx } from "../cx.js";
 import { useFieldProps } from "../field-context.js";
@@ -28,7 +28,9 @@ export interface ComboboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
 const text = (o?: ComboboxOption) => (o ? o.label ?? o.value : "");
 
 /** Type to search a long list, then pick one. Use Select for a short list. className goes on the box. */
-export function Combobox({ options, value, defaultValue = "", onChange, name, emptyText = "No match", className, ...rest }: ComboboxProps) {
+export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
+  { options, value, defaultValue = "", onChange, name, emptyText = "No match", className, ...rest }, ref,
+) {
   const uid = useId();
   const all = options.map((o) => (typeof o === "string" ? { value: o } : o) as ComboboxOption);
   const [own, setOwn] = useState(defaultValue);
@@ -40,6 +42,7 @@ export function Combobox({ options, value, defaultValue = "", onChange, name, em
   const [active, setActive] = useState(-1);
   const wrapper = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => input.current!, []);
   const panel = useRef<HTMLDivElement>(null);
   const props = useFieldProps(rest);
   const locked = props.disabled || props.readOnly;
@@ -177,4 +180,4 @@ export function Combobox({ options, value, defaultValue = "", onChange, name, em
       <span role="status" className={cls("combobox__status")}>{open && !shown.length ? emptyText : ""}</span>
     </>
   );
-}
+});

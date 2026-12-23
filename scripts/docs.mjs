@@ -24,7 +24,7 @@ const problems = [
 
 /** The declaration of one interface or type in a built types file. */
 const declaration = (types, name) =>
-  types.match(new RegExp(`^export (?:interface ${name}\\b[^{]*\\{[\\s\\S]*?^\\}|type ${name} = .+;)`, "m"))?.[0];
+  types.match(new RegExp(`^(?:/\\*\\*.*\\*/\\n)?export (?:interface ${name}\\b[^{]*\\{[\\s\\S]*?^\\}|type ${name} = .+;)`, "m"))?.[0];
 
 /** The built types without imports, plus any library type they lean on, such as DialogProps for Drawer. */
 function propsOf(file) {

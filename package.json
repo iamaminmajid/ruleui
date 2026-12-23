@@ -1,9 +1,17 @@
 {
   "name": "ruleui",
   "version": "0.1.0",
-  "private": true,
   "description": "A small black and white React component library.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "author": "Amin Majid",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "black-and-white",
+    "accessible"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -16,7 +24,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",

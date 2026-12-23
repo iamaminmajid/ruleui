@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface FilterOption {
@@ -20,11 +20,11 @@ export interface FilterPillsProps extends Omit<HTMLAttributes<HTMLDivElement>, "
 }
 
 /** One choice at a time from a short list. */
-export function FilterPills({ options, label, value, defaultValue, onChange, className, ...rest }: FilterPillsProps) {
+export const FilterPills = forwardRef<HTMLDivElement, FilterPillsProps>(function FilterPills({ options, label, value, defaultValue, onChange, className, ...rest }, ref) {
   const [own, setOwn] = useState(defaultValue ?? options[0]?.value);
   const selected = value ?? own;
   return (
-    <div role="group" aria-label={label} className={cx(cls("filter-pills"), className)} {...rest}>
+    <div ref={ref} role="group" aria-label={label} className={cx(cls("filter-pills"), className)} {...rest}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -42,4 +42,4 @@ export function FilterPills({ options, label, value, defaultValue, onChange, cla
       ))}
     </div>
   );
-}
+});

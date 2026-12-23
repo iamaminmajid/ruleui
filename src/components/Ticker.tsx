@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface TickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -21,9 +21,9 @@ export interface TickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "child
 }
 
 /** Words that scroll across the page in a loop. With reduced motion they stand still and wrap. */
-export function Ticker({
+export const Ticker = forwardRef<HTMLDivElement, TickerProps>(function Ticker({
   items, separator = "+", duration = items.length * 3.5, paused, window: hasWindow, windowLabel, windowNote, tilted, className, style, ...rest
-}: TickerProps) {
+}, ref) {
   const group = (copy: boolean) => (
     <ul className={cls("ticker__group", copy && "ticker__group--copy")} aria-hidden={copy || undefined}>
       {items.map((item, i) => (
@@ -36,6 +36,7 @@ export function Ticker({
   );
   return (
     <div
+      ref={ref}
       className={cx(cls("ticker", hasWindow && "ticker--window", tilted && "ticker--tilted", paused && "ticker--paused"), className)}
       style={{ "--rui-ticker-duration": `${duration}s`, ...style } as CSSProperties}
       {...rest}
@@ -53,4 +54,4 @@ export function Ticker({
       )}
     </div>
   );
-}
+});

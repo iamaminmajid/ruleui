@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type DialogHTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 import { raiseCursor } from "../raise-cursor.js";
 import { Label } from "./Label.js";
 
-export interface DialogProps {
+/** Other props, such as id and data-*, go on the dialog element. */
+export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "onCancel" | "title"> {
   open: boolean;
   /** Called on Escape, the close button or a click outside. Set open to false here. */
   onClose: () => void;
@@ -15,8 +16,6 @@ export interface DialogProps {
   /** Picture across the top. */
   media?: ReactNode;
   closeLabel?: string;
-  children?: ReactNode;
-  className?: string;
 }
 
 // Open dialogs share one scroll lock, so closing one of two keeps the page still.
@@ -34,13 +33,16 @@ function lockScroll() {
 }
 
 /** Native <dialog>, so the browser handles focus, Escape and the page behind. */
-export function Dialog({ open, onClose, title, kicker, media, closeLabel = "Close", children, className }: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
+export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
+  { open, onClose, title, kicker, media, closeLabel = "Close", children, className, onPointerDown, onClick, ...rest }, ref,
+) {
+  const own = useRef<HTMLDialogElement>(null);
+  useImperativeHandle(ref, () => own.current!, []);
   const pressedOutside = useRef(false);
   const titleId = useId();
 
   useEffect(() => {
-    const d = ref.current;
+    const d = own.current;
     if (!open || !d) return;
     if (!d.open) d.showModal();
     const unlock = lockScroll();
@@ -53,9 +55,10 @@ export function Dialog({ open, onClose, title, kicker, media, closeLabel = "Clos
 
   return (
     <dialog
-      ref={ref}
+      ref={own}
       className={cx(cls("dialog"), className)}
       aria-labelledby={titleId}
+      {...rest}
       onCancel={(e) => {
         if (e.target !== e.currentTarget) return;
         e.preventDefault();
@@ -67,8 +70,9 @@ export function Dialog({ open, onClose, title, kicker, media, closeLabel = "Clos
         if (e.target === e.currentTarget && open && !e.currentTarget.open) onClose();
       }}
       // Both the press and the click must land outside, so dragging a text selection out is safe.
-      onPointerDown={(e) => { pressedOutside.current = e.target === e.currentTarget; }}
+      onPointerDown={(e) => { onPointerDown?.(e); pressedOutside.current = e.target === e.currentTarget; }}
       onClick={(e) => {
+        onClick?.(e);
         if (e.target === e.currentTarget && pressedOutside.current) onClose();
       }}
     >
@@ -85,4 +89,4 @@ export function Dialog({ open, onClose, title, kicker, media, closeLabel = "Clos
       )}
     </dialog>
   );
-}
+});

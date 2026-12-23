@@ -1,4 +1,4 @@
-import { useId, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface AccordionItem {
@@ -21,11 +21,11 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
 }
 
 /** Sections that open and close. Uses the browser's own details element, so find-in-page works. */
-export function Accordion({ items, single, level, className, ...rest }: AccordionProps) {
+export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion({ items, single, level, className, ...rest }, ref) {
   const group = useId();
   const Title = level ? (`h${level}` as "h2" | "h3" | "h4") : "span";
   return (
-    <div className={cx(cls("accordion"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("accordion"), className)} {...rest}>
       {items.map((item) => (
         <details key={item.id} className={cls("accordion__item")} name={single ? group : undefined} open={item.defaultOpen}>
           <summary className={cls("accordion__summary")}>
@@ -39,4 +39,4 @@ export function Accordion({ items, single, level, className, ...rest }: Accordio
       ))}
     </div>
   );
-}
+});

@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface LabelProps extends HTMLAttributes<HTMLElement> {
@@ -8,6 +8,6 @@ export interface LabelProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Small monospace text for captions, dates and section names. */
-export function Label({ as: Tag = "span", quiet, className, ...rest }: LabelProps) {
-  return <Tag className={cx(cls("label", quiet && "label--quiet"), className)} {...rest} />;
-}
+export const Label = forwardRef<HTMLElement, LabelProps>(function Label({ as: Tag = "span", quiet, className, ...rest }, ref) {
+  return <Tag ref={ref as never} className={cx(cls("label", quiet && "label--quiet"), className)} {...rest} />;
+});

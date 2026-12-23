@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface HeaderLink {
@@ -20,9 +20,9 @@ export interface HeaderProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
 }
 
-export function Header({ brand, brandHref = "/", links = [], linkAs: Link = "a", navLabel = "Main", children, className, ...rest }: HeaderProps) {
+export const Header = forwardRef<HTMLElement, HeaderProps>(function Header({ brand, brandHref = "/", links = [], linkAs: Link = "a", navLabel = "Main", children, className, ...rest }, ref) {
   return (
-    <header className={cx(cls("header"), className)} {...rest}>
+    <header ref={ref} className={cx(cls("header"), className)} {...rest}>
       <Link className={cls("header__brand")} href={brandHref}>{brand}</Link>
       {links.length > 0 && (
         <nav className={cls("header__nav")} aria-label={navLabel}>
@@ -38,4 +38,4 @@ export function Header({ brand, brandHref = "/", links = [], linkAs: Link = "a",
       {children}
     </header>
   );
-}
+});

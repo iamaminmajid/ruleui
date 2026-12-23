@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface StatProps extends HTMLAttributes<HTMLDivElement> {
@@ -11,9 +11,9 @@ export interface StatProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** One big number with a label. */
-export function Stat({ value, unit, label, className, children, ...rest }: StatProps) {
+export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat({ value, unit, label, className, children, ...rest }, ref) {
   return (
-    <div className={cx(cls("stat"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("stat"), className)} {...rest}>
       <p className={cls("stat__line")}>
         <span className={cls("stat__value")}>
           {value}
@@ -24,4 +24,4 @@ export function Stat({ value, unit, label, className, children, ...rest }: StatP
       {children}
     </div>
   );
-}
+});

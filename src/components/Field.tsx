@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, useMemo, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 import { FieldContext } from "../field-context.js";
 
@@ -19,7 +19,7 @@ export interface FieldProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** Label, hint and error around one control, joined up for screen readers. */
-export function Field({ label, hint, error, errorLabel = "error", required = false, disabled = false, group, children, className, ...rest }: FieldProps) {
+export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field({ label, hint, error, errorLabel = "error", required = false, disabled = false, group, children, className, ...rest }, ref) {
   const uid = useId();
   const id = `${uid}control`;
   const labelId = `${uid}label`;
@@ -33,7 +33,7 @@ export function Field({ label, hint, error, errorLabel = "error", required = fal
     </>
   );
   return (
-    <div className={cx(cls("field"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("field"), className)} {...rest}>
       {group
         ? <span id={labelId} className={cls("field__label")}>{text}</span>
         : <label id={labelId} htmlFor={id} className={cls("field__label")}>{text}</label>}
@@ -46,4 +46,4 @@ export function Field({ label, hint, error, errorLabel = "error", required = fal
       )}
     </div>
   );
-}
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export type UnitVariant = "solid" | "hatched" | "outline" | "dashed";
@@ -26,7 +26,7 @@ export interface UnitGridProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 /** One square per item, with the count above. Arrow keys, Home and End move between squares. */
-export function UnitGrid({ units, label, note, variant = "outline", hideHead, className, ...rest }: UnitGridProps) {
+export const UnitGrid = forwardRef<HTMLDivElement, UnitGridProps>(function UnitGrid({ units, label, note, variant = "outline", hideHead, className, ...rest }, ref) {
   const uid = useId();
   const list = useRef<HTMLUListElement>(null);
   const [stop, setStop] = useState(0);
@@ -54,7 +54,7 @@ export function UnitGrid({ units, label, note, variant = "outline", hideHead, cl
   };
 
   return (
-    <div className={cx(cls("unit-grid"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("unit-grid"), className)} {...rest}>
       {!hideHead && (
         <div className={cls("unit-grid__head")}>
           <span className={cls("unit-grid__count")}>{units.length}</span>
@@ -84,7 +84,7 @@ export function UnitGrid({ units, label, note, variant = "outline", hideHead, cl
       </ul>
     </div>
   );
-}
+});
 
 /** Sits above its square, moved sideways when it would leave the window. */
 function Tip({ children }: { children: ReactNode }) {

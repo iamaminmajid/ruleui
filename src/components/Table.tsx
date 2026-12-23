@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
+import { forwardRef, useState, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref, type RefAttributes } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface TableColumn<T> {
@@ -56,7 +56,7 @@ function compare(a: unknown, b: unknown) {
  * Lined table. In a narrow space each row becomes a block with its column names beside the values.
  * The roles are written out because some browsers drop them when a table is laid out as blocks.
  */
-export function Table<T>({ columns, rows, rowKey, caption, hideCaption, defaultSort, onRowClick, opensDialog, empty = "Nothing to show.", className, ...rest }: TableProps<T>) {
+export const Table = forwardRef(function Table<T>({ columns, rows, rowKey, caption, hideCaption, defaultSort, onRowClick, opensDialog, empty = "Nothing to show.", className, ...rest }: TableProps<T>, ref: Ref<HTMLDivElement>) {
   const [sort, setSort] = useState(defaultSort);
   const headerKey = (columns.find((c) => c.rowHeader) ?? columns[0])?.key;
 
@@ -88,7 +88,7 @@ export function Table<T>({ columns, rows, rowKey, caption, hideCaption, defaultS
   const columnClass = (c: TableColumn<T>) => [c.align === "right" && "table__cell--right", c.mono && "table__cell--mono"] as const;
 
   return (
-    <div className={cx(cls("table"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("table"), className)} {...rest}>
       <table role="table" className={cls("table__table")}>
         <caption className={cls("table__caption", hideCaption && "table__caption--hidden")}>{caption}</caption>
         <thead role="rowgroup" className={cls("table__head")}>
@@ -145,4 +145,5 @@ export function Table<T>({ columns, rows, rowKey, caption, hideCaption, defaultS
       </table>
     </div>
   );
-}
+  // forwardRef forgets the row type, so it is put back here.
+}) as <T>(props: TableProps<T> & RefAttributes<HTMLDivElement>) => ReactElement;

@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
@@ -24,7 +24,7 @@ function slots(page: number, count: number): (number | null)[] {
 }
 
 /** Numbered boxes with previous and next. On phones the numbers become "3 / 12". */
-export function Pagination({ page, pageCount, onChange, hrefFor, as: Link = "a", label = "Pages", className, ...rest }: PaginationProps) {
+export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination({ page, pageCount, onChange, hrefFor, as: Link = "a", label = "Pages", className, ...rest }, ref) {
   if (pageCount < 1) return null;
   const current = Math.min(Math.max(1, page), pageCount);
 
@@ -40,13 +40,13 @@ export function Pagination({ page, pageCount, onChange, hrefFor, as: Link = "a",
     };
     if (hrefFor) {
       if (off) return <a role="link" tabIndex={0} {...shared}>{text}</a>;
-      return <Link href={hrefFor(target)} onClick={() => !on && onChange?.(target)} {...shared}>{text}</Link>;
+      return <Link href={hrefFor(target)} {...shared} {...(onChange && { onClick: () => { if (!on) onChange(target); } })}>{text}</Link>;
     }
     return <button type="button" onClick={() => !off && !on && onChange?.(target)} {...shared}>{text}</button>;
   };
 
   return (
-    <nav aria-label={label} className={cx(cls("pagination"), className)} {...rest}>
+    <nav ref={ref} aria-label={label} className={cx(cls("pagination"), className)} {...rest}>
       {box(current - 1, "Previous page", "←")}
       <ol role="list" className={cls("pagination__list")}>
         {slots(current, pageCount).map((n, i) => (
@@ -57,4 +57,4 @@ export function Pagination({ page, pageCount, onChange, hrefFor, as: Link = "a",
       {box(current + 1, "Next page", "→")}
     </nav>
   );
-}
+});

@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, type HTMLAttributes, type ReactNode } from "react";
 import { findTrigger, useAnchored, type Placement } from "../anchored.js";
 import { cls, cx } from "../cx.js";
 
-export interface TooltipProps extends Placement {
+/** Other props, such as id and data-*, go on the tooltip itself. */
+export interface TooltipProps extends Placement, Omit<HTMLAttributes<HTMLSpanElement>, "children" | "content" | "popover" | "role"> {
   /** Short text. Touch screens do not show it, so keep anything essential on the page. */
   content: ReactNode;
   /** One button, link or other focusable element. An icon button still needs its own aria-label. */
   children: ReactNode;
-  className?: string;
 }
 
 const OPEN_MS = 250;
@@ -17,10 +17,14 @@ const OPEN_MS = 250;
 const CLOSE_MS = 150;
 
 /** Shows on hover and keyboard focus. Escape hides it. */
-export function Tooltip({ content, children, side = "top", align = "center", className }: TooltipProps) {
-  const id = useId();
+export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
+  { content, children, side = "top", align = "center", className, id: givenId, ...rest }, ref,
+) {
+  const uid = useId();
+  const id = givenId ?? uid;
   const wrapper = useRef<HTMLSpanElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
+  useImperativeHandle(ref, () => tip.current!, []);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useAnchored(wrapper, tip, { side, align }, 8);
 
@@ -69,7 +73,7 @@ export function Tooltip({ content, children, side = "top", align = "center", cla
       onBlur={() => set(false)}
     >
       {children}
-      <span ref={tip} id={id} popover="manual" role="tooltip" className={cx(cls("tooltip"), className)}>{content}</span>
+      <span {...rest} ref={tip} id={id} popover="manual" role="tooltip" className={cx(cls("tooltip"), className)}>{content}</span>
     </span>
   );
-}
+});
