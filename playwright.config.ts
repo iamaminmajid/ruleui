@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-// Each worktree sets its own LUI_PORT, so a test run never talks to another worktree's demo.
-const url = `http://localhost:${process.env.LUI_PORT ?? 5199}`;
+// Each worktree sets its own RUI_PORT, so a test run never talks to another worktree's demo.
+const url = `http://localhost:${process.env.RUI_PORT ?? 5199}`;
 
 export default defineConfig({
   testDir: "tests",

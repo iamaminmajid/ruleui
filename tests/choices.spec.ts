@@ -8,12 +8,12 @@ const formData = (page: Page) =>
 for (const look of ["paper", "ink"]) {
   test(`${look}: choices have no accessibility violations and fit every width`, async ({ page }) => {
     await page.goto(`/?look=${look}`);
-    await expect(page.locator("html")).toHaveAttribute("data-lui", look);
+    await expect(page.locator("html")).toHaveAttribute("data-rui", look);
     expect((await new AxeBuilder({ page }).include("#choices").analyze()).violations).toEqual([]);
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       const wide = await section(page).evaluate((s) =>
-        [...s.querySelectorAll("[class*='lui-']")].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5).map((el) => el.className));
+        [...s.querySelectorAll("[class*='rui-']")].filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5).map((el) => el.className));
       expect(wide, `at ${width}px`).toEqual([]);
     }
   });
@@ -96,7 +96,7 @@ test("range: keys move it, the fill follows, and two handles never cross", async
   await page.mouse.up();
   await expect(from).toHaveValue("2015");
   await expect(to).toHaveValue("2026");
-  const fill = (await years.locator(".lui-range__fill").boundingBox())!;
+  const fill = (await years.locator(".rui-range__fill").boundingBox())!;
   expect(Math.abs(fill.x - (box.x + 11))).toBeLessThan(1);
   expect(Math.abs(fill.x + fill.width - (box.x + box.width - 11))).toBeLessThan(1);
 });

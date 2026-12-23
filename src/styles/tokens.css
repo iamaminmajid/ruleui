@@ -1,70 +1,70 @@
-/* Presets. Put data-lui="paper" or data-lui="ink" on <html> or any wrapper. Paper is the default.
-   Override any --lui-* variable to adjust a look. */
+/* Presets. Put data-rui="paper" or data-rui="ink" on <html> or any wrapper. Paper is the default.
+   Override any --rui-* variable to adjust a look. */
 :root,
-[data-lui="paper"] {
-  --lui-bg: #fafafa;
-  --lui-surface: #fff;
-  --lui-fg: #111;
-  --lui-body: #333;
-  --lui-quiet: #666;
-  --lui-quiet-on-fg: #a8a8a8;
-  --lui-muted-fill: #f1f1f1;
-  --lui-line: #e3e3e3;
-  --lui-control-line: #d4d4d4;
-  --lui-header-line: #111;
-  --lui-backdrop: rgba(17, 17, 17, .55);
+[data-rui="paper"] {
+  --rui-bg: #fafafa;
+  --rui-surface: #fff;
+  --rui-fg: #111;
+  --rui-body: #333;
+  --rui-quiet: #666;
+  --rui-quiet-on-fg: #a8a8a8;
+  --rui-muted-fill: #f1f1f1;
+  --rui-line: #e3e3e3;
+  --rui-control-line: #d4d4d4;
+  --rui-header-line: #111;
+  --rui-backdrop: rgba(17, 17, 17, .55);
 
-  --lui-font-sans: "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
-  --lui-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --lui-label-size: 13px;
-  --lui-heading-weight: 500;
-  --lui-heading-tracking: -.045em;
-  --lui-title-weight: 500;
-  --lui-title-tracking: -.02em;
-  --lui-brand-weight: 600;
-  --lui-brand-size: 16px;
-  --lui-brand-tracking: -.01em;
+  --rui-font-sans: "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --rui-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --rui-label-size: 13px;
+  --rui-heading-weight: 500;
+  --rui-heading-tracking: -.045em;
+  --rui-title-weight: 500;
+  --rui-title-tracking: -.02em;
+  --rui-brand-weight: 600;
+  --rui-brand-size: 16px;
+  --rui-brand-tracking: -.01em;
 
-  --lui-tag-radius: 99px;
-  --lui-section-label-width: 220px;
-  --lui-section-gap: 40px;
-  --lui-section-label-rule: 0px;
-  --lui-section-label-pad: 0px;
-  --lui-lift: 3px;
-  --lui-ease: cubic-bezier(.2, 0, 0, 1);
+  --rui-tag-radius: 99px;
+  --rui-section-label-width: 220px;
+  --rui-section-gap: 40px;
+  --rui-section-label-rule: 0px;
+  --rui-section-label-pad: 0px;
+  --rui-lift: 3px;
+  --rui-ease: cubic-bezier(.2, 0, 0, 1);
 }
 
-[data-lui="ink"] {
-  --lui-bg: #fff;
-  --lui-surface: #fff;
-  --lui-fg: #000;
-  --lui-body: #333;
-  --lui-quiet: #666;
-  --lui-quiet-on-fg: #a8a8a8;
-  --lui-muted-fill: #f1f1f1;
-  --lui-line: #e6e6e6;
-  --lui-control-line: #c4c4c4;
-  --lui-header-line: #e6e6e6;
-  --lui-backdrop: rgba(0, 0, 0, .55);
+[data-rui="ink"] {
+  --rui-bg: #fff;
+  --rui-surface: #fff;
+  --rui-fg: #000;
+  --rui-body: #333;
+  --rui-quiet: #666;
+  --rui-quiet-on-fg: #a8a8a8;
+  --rui-muted-fill: #f1f1f1;
+  --rui-line: #e6e6e6;
+  --rui-control-line: #c4c4c4;
+  --rui-header-line: #e6e6e6;
+  --rui-backdrop: rgba(0, 0, 0, .55);
 
-  --lui-label-size: 12px;
-  --lui-heading-weight: 600;
-  --lui-title-weight: 600;
-  --lui-title-tracking: -.03em;
-  --lui-brand-weight: 700;
-  --lui-brand-size: 18px;
-  --lui-brand-tracking: -.03em;
+  --rui-label-size: 12px;
+  --rui-heading-weight: 600;
+  --rui-title-weight: 600;
+  --rui-title-tracking: -.03em;
+  --rui-brand-weight: 700;
+  --rui-brand-size: 18px;
+  --rui-brand-tracking: -.03em;
 
-  --lui-tag-radius: 0px;
-  --lui-section-label-width: 200px;
-  --lui-section-gap: 24px;
-  --lui-section-label-rule: 1px;
-  --lui-section-label-pad: 14px;
+  --rui-tag-radius: 0px;
+  --rui-section-label-width: 200px;
+  --rui-section-gap: 24px;
+  --rui-section-label-rule: 1px;
+  --rui-section-label-pad: 14px;
 }
 
-[data-lui] {
-  background: var(--lui-bg);
-  color: var(--lui-fg);
-  font-family: var(--lui-font-sans);
+[data-rui] {
+  background: var(--rui-bg);
+  color: var(--rui-fg);
+  font-family: var(--rui-font-sans);
   -webkit-font-smoothing: antialiased;
 }

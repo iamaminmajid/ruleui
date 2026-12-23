@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Combobox, DatePicker, Drawer, Field, SectionHead } from "light-ui";
+import { Button, Combobox, DatePicker, Drawer, Field, SectionHead } from "ruleui";
 
 const COUNTRIES = ["Austria", "Belgium", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Ireland", "Italy", "Latvia", "Netherlands", "Norway", "Poland", "Portugal", "Spain", "Sweden"]
   .map((label) => ({ value: label.toLowerCase(), label, disabled: label === "Norway", meta: label === "Norway" ? "soon" : undefined }));

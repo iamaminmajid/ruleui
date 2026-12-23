@@ -1,10 +1,10 @@
-import { Card, Label, OutlineText, Rail, SectionHead, Stat, Terminal, Ticker } from "light-ui";
+import { Card, Label, OutlineText, Rail, SectionHead, Stat, Terminal, Ticker } from "ruleui";
 import "./page.css";
 
 export default function PageDemo() {
   return (
     <>
-      <Rail brand="light ui" brandHref="#top" sections={[
+      <Rail brand="rule ui" brandHref="#top" sections={[
         { id: "actions", label: "Actions" }, { id: "lists", label: "Lists" }, { id: "tabs", label: "Tabs" },
         { id: "figures", label: "Figures and code" }, { id: "choices", label: "Choices" }, { id: "data", label: "Data" },
         { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" },
@@ -29,7 +29,7 @@ export default function PageDemo() {
           { command: "eval ./labeled", output: "accuracy written to report" },
           { command: "report", output: "0 fields got worse since last run" },
         ]} />
-        <div><Label as="p" quiet>Hover the word</Label><p className="wordmark"><OutlineText heavy fillOnHover>light ui</OutlineText></p></div>
+        <div><Label as="p" quiet>Hover the word</Label><p className="wordmark"><OutlineText heavy fillOnHover>rule ui</OutlineText></p></div>
       </section>
     </>
   );

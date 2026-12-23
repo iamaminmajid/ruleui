@@ -21,7 +21,7 @@ export interface RailProps extends Omit<HTMLAttributes<HTMLElement>, "children">
 
 /**
  * Fixed bar on the left with numbered sections and scroll progress. Hidden on phones.
- * Leave room for it with padding-left: var(--lui-rail-width) on the body; the variable is 0 where the rail is hidden.
+ * Leave room for it with padding-left: var(--rui-rail-width) on the body; the variable is 0 where the rail is hidden.
  */
 export function Rail({ sections, brand, brandHref = "/", label = "Sections", className, ...rest }: RailProps) {
   const [percent, setPercent] = useState(0);

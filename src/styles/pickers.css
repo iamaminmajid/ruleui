@@ -1,47 +1,47 @@
 /* Pickers and drawer: Combobox, DatePicker, Drawer. They build on forms.css, overlays.css and Dialog. */
-.lui-combobox { min-width: 0; }
-.lui-combobox .lui-box__control { cursor: text; }
-.lui-combobox__panel { max-width: none; padding: 0; color: var(--lui-fg); }
-.lui-combobox__option { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 11px 16px; font-size: 16px; cursor: pointer; }
-.lui-combobox__option + .lui-combobox__option { border-top: 1px solid var(--lui-line); }
-.lui-combobox__option[aria-selected="true"]::before { content: "✓"; margin-right: -14px; }
-.lui-combobox__option > :first-child { flex: 1; min-width: 0; }
-.lui-combobox__meta { flex: none; font-family: var(--lui-font-mono); font-size: 12px; color: var(--lui-quiet); }
-.lui-combobox__option[data-active="true"] { background: var(--lui-fg); color: var(--lui-bg); outline: 2px solid transparent; outline-offset: -4px; }
-.lui-combobox__option[data-active="true"] .lui-combobox__meta { color: var(--lui-quiet-on-fg); }
-.lui-combobox__option[aria-disabled="true"] { color: var(--lui-quiet); cursor: default; }
-.lui-combobox__empty { margin: 0; padding: 12px 16px; color: var(--lui-quiet); }
-.lui-combobox__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rui-combobox { min-width: 0; }
+.rui-combobox .rui-box__control { cursor: text; }
+.rui-combobox__panel { max-width: none; padding: 0; color: var(--rui-fg); }
+.rui-combobox__option { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 11px 16px; font-size: 16px; cursor: pointer; }
+.rui-combobox__option + .rui-combobox__option { border-top: 1px solid var(--rui-line); }
+.rui-combobox__option[aria-selected="true"]::before { content: "✓"; margin-right: -14px; }
+.rui-combobox__option > :first-child { flex: 1; min-width: 0; }
+.rui-combobox__meta { flex: none; font-family: var(--rui-font-mono); font-size: 12px; color: var(--rui-quiet); }
+.rui-combobox__option[data-active="true"] { background: var(--rui-fg); color: var(--rui-bg); outline: 2px solid transparent; outline-offset: -4px; }
+.rui-combobox__option[data-active="true"] .rui-combobox__meta { color: var(--rui-quiet-on-fg); }
+.rui-combobox__option[aria-disabled="true"] { color: var(--rui-quiet); cursor: default; }
+.rui-combobox__empty { margin: 0; padding: 12px 16px; color: var(--rui-quiet); }
+.rui-combobox__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.lui-box--date .lui-box__control { font-variant-numeric: tabular-nums; }
-.lui-box--date .lui-box__control::-webkit-calendar-picker-indicator { display: none; }
-.lui-box--date .lui-anchor { display: flex; }
-.lui-box--date .lui-box__step { border: 0; border-left: 1px solid var(--lui-line); }
-.lui-box__step:focus-visible { outline: 2px solid var(--lui-fg); outline-offset: -4px; }
-.lui-calendar__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.lui-calendar__month { font-weight: var(--lui-title-weight); font-size: 17px; letter-spacing: var(--lui-title-tracking); color: var(--lui-fg); }
-.lui-calendar__step { width: 36px; height: 36px; margin: 0; padding: 0; border: 1px solid var(--lui-fg); border-radius: 0; background: none; color: var(--lui-fg); font: 15px/1 var(--lui-font-sans); cursor: pointer; }
-.lui-calendar__step:hover { background: var(--lui-fg); color: var(--lui-bg); }
-.lui-calendar__step[aria-disabled="true"] { border: 1px dashed var(--lui-quiet); background: none; color: var(--lui-quiet); cursor: default; }
-.lui-calendar__grid { border-collapse: collapse; border-spacing: 0; }
-.lui-calendar__grid :is(th, td) { padding: 0; text-align: center; }
-.lui-calendar__grid th { padding-bottom: 6px; font: 400 11px/1.6 var(--lui-font-mono); color: var(--lui-quiet); }
-.lui-calendar__day { width: 38px; height: 38px; margin: 0; padding: 0; border: 1px solid transparent; border-radius: 0; background: none; color: var(--lui-fg); font: 13px/1 var(--lui-font-mono); cursor: pointer; }
-.lui-calendar__day:hover:enabled { border-color: var(--lui-fg); }
-.lui-calendar__day[aria-current="date"] { border: 1px dashed var(--lui-fg); }
-.lui-calendar__grid [aria-selected="true"] .lui-calendar__day { background: var(--lui-fg); color: var(--lui-bg); }
-.lui-calendar__day:disabled { color: var(--lui-quiet); text-decoration: line-through; cursor: not-allowed; }
-.lui-calendar :is(.lui-calendar__day, .lui-calendar__step):focus-visible { outline: 2px solid var(--lui-fg); outline-offset: 1px; }
+.rui-box--date .rui-box__control { font-variant-numeric: tabular-nums; }
+.rui-box--date .rui-box__control::-webkit-calendar-picker-indicator { display: none; }
+.rui-box--date .rui-anchor { display: flex; }
+.rui-box--date .rui-box__step { border: 0; border-left: 1px solid var(--rui-line); }
+.rui-box__step:focus-visible { outline: 2px solid var(--rui-fg); outline-offset: -4px; }
+.rui-calendar__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.rui-calendar__month { font-weight: var(--rui-title-weight); font-size: 17px; letter-spacing: var(--rui-title-tracking); color: var(--rui-fg); }
+.rui-calendar__step { width: 36px; height: 36px; margin: 0; padding: 0; border: 1px solid var(--rui-fg); border-radius: 0; background: none; color: var(--rui-fg); font: 15px/1 var(--rui-font-sans); cursor: pointer; }
+.rui-calendar__step:hover { background: var(--rui-fg); color: var(--rui-bg); }
+.rui-calendar__step[aria-disabled="true"] { border: 1px dashed var(--rui-quiet); background: none; color: var(--rui-quiet); cursor: default; }
+.rui-calendar__grid { border-collapse: collapse; border-spacing: 0; }
+.rui-calendar__grid :is(th, td) { padding: 0; text-align: center; }
+.rui-calendar__grid th { padding-bottom: 6px; font: 400 11px/1.6 var(--rui-font-mono); color: var(--rui-quiet); }
+.rui-calendar__day { width: 38px; height: 38px; margin: 0; padding: 0; border: 1px solid transparent; border-radius: 0; background: none; color: var(--rui-fg); font: 13px/1 var(--rui-font-mono); cursor: pointer; }
+.rui-calendar__day:hover:enabled { border-color: var(--rui-fg); }
+.rui-calendar__day[aria-current="date"] { border: 1px dashed var(--rui-fg); }
+.rui-calendar__grid [aria-selected="true"] .rui-calendar__day { background: var(--rui-fg); color: var(--rui-bg); }
+.rui-calendar__day:disabled { color: var(--rui-quiet); text-decoration: line-through; cursor: not-allowed; }
+.rui-calendar :is(.rui-calendar__day, .rui-calendar__step):focus-visible { outline: 2px solid var(--rui-fg); outline-offset: 1px; }
 
-.lui-dialog.lui-drawer { width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
-.lui-dialog.lui-drawer--left { margin: 0 auto 0 0; }
-.lui-dialog.lui-drawer--bottom { width: 100vw; height: fit-content; max-height: 85dvh; margin: auto 0 0; }
-.lui-drawer .lui-dialog__panel { height: 100%; max-height: inherit; border-width: 0 0 0 1px; }
-.lui-drawer--left .lui-dialog__panel { border-width: 0 1px 0 0; }
-.lui-drawer--bottom .lui-dialog__panel { border-width: 1px 0 0; }
-.lui-drawer { --lui-slide: 40px 0; }
-.lui-drawer--left { --lui-slide: -40px 0; }
-.lui-drawer--bottom { --lui-slide: 0 40px; }
-.lui-drawer[open] .lui-dialog__panel { animation-name: lui-slide; }
-@keyframes lui-slide { from { opacity: 0; translate: var(--lui-slide); } }
-@media (prefers-reduced-motion: reduce) { .lui-drawer[open] .lui-dialog__panel { animation: none; } }
+.rui-dialog.rui-drawer { width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; }
+.rui-dialog.rui-drawer--left { margin: 0 auto 0 0; }
+.rui-dialog.rui-drawer--bottom { width: 100vw; height: fit-content; max-height: 85dvh; margin: auto 0 0; }
+.rui-drawer .rui-dialog__panel { height: 100%; max-height: inherit; border-width: 0 0 0 1px; }
+.rui-drawer--left .rui-dialog__panel { border-width: 0 1px 0 0; }
+.rui-drawer--bottom .rui-dialog__panel { border-width: 1px 0 0; }
+.rui-drawer { --rui-slide: 40px 0; }
+.rui-drawer--left { --rui-slide: -40px 0; }
+.rui-drawer--bottom { --rui-slide: 0 40px; }
+.rui-drawer[open] .rui-dialog__panel { animation-name: rui-slide; }
+@keyframes rui-slide { from { opacity: 0; translate: var(--rui-slide); } }
+@media (prefers-reduced-motion: reduce) { .rui-drawer[open] .rui-dialog__panel { animation: none; } }

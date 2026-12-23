@@ -53,11 +53,11 @@ test("number buttons and keys step, stop at the limits and update React", async 
 test("files can be chosen, dropped, refused and cleared", async ({ page }) => {
   await page.goto("/");
   const input = forms(page).locator('input[type="file"]');
-  const chosen = forms(page).locator(".lui-file__list");
+  const chosen = forms(page).locator(".rui-file__list");
   await input.setInputFiles({ name: "one.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(2500) });
   await expect(chosen).toHaveText("one.pdf3 kB");
 
-  const drop = (files: [string, string][]) => forms(page).locator(".lui-file__drop").evaluate((el, files) => {
+  const drop = (files: [string, string][]) => forms(page).locator(".rui-file__drop").evaluate((el, files) => {
     const dataTransfer = new DataTransfer();
     for (const [name, type] of files) dataTransfer.items.add(new File(["x"], name, { type }));
     el.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer }));
@@ -88,7 +88,7 @@ test("the form submits native values and resets", async ({ page }) => {
   await expect(forms(page).getByTestId("sent")).toHaveText("name=Amin&email=a@b.co&site=&pack=own&seats=2&delivery=link&budget=20&budget=60&discount=10&message=Hi&contract=one.pdf");
   await forms(page).getByRole("button", { name: "Clear form" }).click();
   await expect(forms(page).getByLabel("Name")).toHaveValue("");
-  await expect(forms(page).locator(".lui-file__list")).toHaveCount(0);
+  await expect(forms(page).locator(".rui-file__list")).toHaveCount(0);
 });
 
 for (const width of [320, 390]) {
@@ -96,7 +96,7 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await forms(page).locator('input[type="file"]').setInputFiles({ name: `${"long-name-".repeat(12)}.pdf`, mimeType: "application/pdf", buffer: Buffer.from("x") });
-    const wide = await page.locator("#forms *").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 && !el.matches(".lui-file__name")).map((el) => el.className));
+    const wide = await page.locator("#forms *").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 && !el.matches(".rui-file__name")).map((el) => el.className));
     expect(wide).toEqual([]);
   });
 }

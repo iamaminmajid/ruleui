@@ -1,76 +1,76 @@
 /* Page: Ticker, Rail, Terminal, Card, Stat, OutlineText */
 /* ticker: two copies of the list move left by their own width, so the loop has no seam */
-.lui-ticker { position: relative; isolation: isolate; border-block: 1px solid var(--lui-fg); background: var(--lui-bg); color: var(--lui-fg); }
-.lui-ticker--tilted { transform: rotate(-2.2deg); }
+.rui-ticker { position: relative; isolation: isolate; border-block: 1px solid var(--rui-fg); background: var(--rui-bg); color: var(--rui-fg); }
+.rui-ticker--tilted { transform: rotate(-2.2deg); }
 /* :where, so a class from your site can change the margin. */
-:where(.lui-ticker--window) { margin-block: 48px; }
-.lui-ticker__band { display: flex; overflow: hidden; padding: 28px 0; }
-.lui-ticker__group { display: flex; flex: none; justify-content: space-around; min-width: 100%; margin: 0; padding: 0; list-style: none; animation: lui-tick var(--lui-ticker-duration, 14s) linear infinite; }
-.lui-ticker__item { display: flex; flex: none; margin: 0; padding-left: 56px; font: var(--lui-brand-weight) clamp(28px, 3.4vw, 48px)/1.1 var(--lui-font-sans); letter-spacing: -.04em; white-space: nowrap; }
-.lui-ticker__separator { padding-left: 56px; font-weight: 400; color: var(--lui-quiet); }
-.lui-ticker:hover .lui-ticker__group, .lui-ticker--paused .lui-ticker__group { animation-play-state: paused; }
+:where(.rui-ticker--window) { margin-block: 48px; }
+.rui-ticker__band { display: flex; overflow: hidden; padding: 28px 0; }
+.rui-ticker__group { display: flex; flex: none; justify-content: space-around; min-width: 100%; margin: 0; padding: 0; list-style: none; animation: rui-tick var(--rui-ticker-duration, 14s) linear infinite; }
+.rui-ticker__item { display: flex; flex: none; margin: 0; padding-left: 56px; font: var(--rui-brand-weight) clamp(28px, 3.4vw, 48px)/1.1 var(--rui-font-sans); letter-spacing: -.04em; white-space: nowrap; }
+.rui-ticker__separator { padding-left: 56px; font-weight: 400; color: var(--rui-quiet); }
+.rui-ticker:hover .rui-ticker__group, .rui-ticker--paused .rui-ticker__group { animation-play-state: paused; }
 /* White in difference mode inverts whatever passes under it. */
-.lui-ticker__window { position: absolute; top: 0; bottom: 0; left: 50%; width: min(34vw, 420px); transform: translateX(-50%); background: #fff; mix-blend-mode: difference; pointer-events: none; }
-.lui-ticker__tab { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); padding: 6px 12px; border: 1px solid var(--lui-fg); background: var(--lui-fg); color: var(--lui-bg); font: 12px/1.6 var(--lui-font-mono); letter-spacing: .02em; white-space: nowrap; }
-.lui-ticker__tab--below { top: calc(100% + 10px); bottom: auto; background: var(--lui-bg); color: var(--lui-fg); }
-@keyframes lui-tick { to { transform: translateX(-100%); } }
+.rui-ticker__window { position: absolute; top: 0; bottom: 0; left: 50%; width: min(34vw, 420px); transform: translateX(-50%); background: #fff; mix-blend-mode: difference; pointer-events: none; }
+.rui-ticker__tab { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); padding: 6px 12px; border: 1px solid var(--rui-fg); background: var(--rui-fg); color: var(--rui-bg); font: 12px/1.6 var(--rui-font-mono); letter-spacing: .02em; white-space: nowrap; }
+.rui-ticker__tab--below { top: calc(100% + 10px); bottom: auto; background: var(--rui-bg); color: var(--rui-fg); }
+@keyframes rui-tick { to { transform: translateX(-100%); } }
 
 /* rail */
-:root { --lui-rail-width: 72px; }
-.lui-rail { position: fixed; inset: 0 auto 0 0; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 28px; width: var(--lui-rail-width); padding: 20px 0; border-right: 1px solid var(--lui-line); background: var(--lui-bg); color: var(--lui-fg); }
-.lui-rail__brand { writing-mode: vertical-rl; transform: rotate(180deg); font: var(--lui-brand-weight) 22px/1.6 var(--lui-font-sans); letter-spacing: -.03em; color: inherit; text-decoration: none; }
-.lui-rail__nav { display: flex; flex-direction: column; gap: 10px; }
-.lui-rail__link { position: relative; padding: 4px 7px; border-radius: var(--lui-tag-radius); color: var(--lui-quiet); font: 11px/1.6 var(--lui-font-mono); text-decoration: none; }
-.lui-rail__link:hover { color: var(--lui-fg); }
-.lui-rail__link[aria-current] { background: var(--lui-fg); color: var(--lui-bg); }
-.lui-rail__label { position: absolute; top: 50%; left: calc(100% + 14px); transform: translateY(-50%); padding: 4px 10px; background: var(--lui-fg); color: var(--lui-bg); white-space: nowrap; opacity: 0; pointer-events: none; }
-.lui-rail__link:is(:hover, :focus-visible) .lui-rail__label { opacity: 1; }
-.lui-rail__track { position: relative; flex: 1; width: 1px; min-height: 0; background: var(--lui-line); }
-.lui-rail__fill { position: absolute; top: 0; left: -1px; width: 3px; background: var(--lui-fg); }
-.lui-rail__percent { writing-mode: vertical-rl; transform: rotate(180deg); font: 10px/1.6 var(--lui-font-mono); letter-spacing: .02em; color: var(--lui-quiet); }
+:root { --rui-rail-width: 72px; }
+.rui-rail { position: fixed; inset: 0 auto 0 0; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 28px; width: var(--rui-rail-width); padding: 20px 0; border-right: 1px solid var(--rui-line); background: var(--rui-bg); color: var(--rui-fg); }
+.rui-rail__brand { writing-mode: vertical-rl; transform: rotate(180deg); font: var(--rui-brand-weight) 22px/1.6 var(--rui-font-sans); letter-spacing: -.03em; color: inherit; text-decoration: none; }
+.rui-rail__nav { display: flex; flex-direction: column; gap: 10px; }
+.rui-rail__link { position: relative; padding: 4px 7px; border-radius: var(--rui-tag-radius); color: var(--rui-quiet); font: 11px/1.6 var(--rui-font-mono); text-decoration: none; }
+.rui-rail__link:hover { color: var(--rui-fg); }
+.rui-rail__link[aria-current] { background: var(--rui-fg); color: var(--rui-bg); }
+.rui-rail__label { position: absolute; top: 50%; left: calc(100% + 14px); transform: translateY(-50%); padding: 4px 10px; background: var(--rui-fg); color: var(--rui-bg); white-space: nowrap; opacity: 0; pointer-events: none; }
+.rui-rail__link:is(:hover, :focus-visible) .rui-rail__label { opacity: 1; }
+.rui-rail__track { position: relative; flex: 1; width: 1px; min-height: 0; background: var(--rui-line); }
+.rui-rail__fill { position: absolute; top: 0; left: -1px; width: 3px; background: var(--rui-fg); }
+.rui-rail__percent { writing-mode: vertical-rl; transform: rotate(180deg); font: 10px/1.6 var(--rui-font-mono); letter-spacing: .02em; color: var(--rui-quiet); }
 
 /* terminal: the bar comes from the code block */
-.lui-terminal { max-width: 900px; border-color: var(--lui-fg); }
-.lui-terminal__pre { margin: 0; padding: 36px 24px; font: 15px/1.9 var(--lui-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-.lui-terminal__pre code { font: inherit; }
-.lui-terminal__caret { position: absolute; animation: lui-blink 1s steps(2) infinite; }
-.lui-terminal__rest { opacity: 0; }
-@keyframes lui-blink { 50% { opacity: .3; } }
-@media (scripting: none) { .lui-terminal__rest { opacity: 1; } .lui-terminal__caret { display: none; } }
+.rui-terminal { max-width: 900px; border-color: var(--rui-fg); }
+.rui-terminal__pre { margin: 0; padding: 36px 24px; font: 15px/1.9 var(--rui-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.rui-terminal__pre code { font: inherit; }
+.rui-terminal__caret { position: absolute; animation: rui-blink 1s steps(2) infinite; }
+.rui-terminal__rest { opacity: 0; }
+@keyframes rui-blink { 50% { opacity: .3; } }
+@media (scripting: none) { .rui-terminal__rest { opacity: 1; } .rui-terminal__caret { display: none; } }
 
 /* card */
-.lui-card { min-width: 0; padding-top: 20px; border-top: 1px solid var(--lui-fg); font-family: var(--lui-font-sans); color: var(--lui-fg); }
-.lui-card--boxed { padding: 20px 24px 28px; border: 1px solid var(--lui-fg); background: var(--lui-surface); }
-.lui-card__title { display: flex; align-items: baseline; gap: 14px; margin: 0 0 40px; font: 12px/1.6 var(--lui-font-mono); letter-spacing: .02em; color: var(--lui-quiet); }
-.lui-card--boxed .lui-card__title { margin-bottom: 28px; }
-.lui-card__index { flex: none; padding: 0 7px; border-radius: var(--lui-tag-radius); background: var(--lui-fg); color: var(--lui-bg); }
+.rui-card { min-width: 0; padding-top: 20px; border-top: 1px solid var(--rui-fg); font-family: var(--rui-font-sans); color: var(--rui-fg); }
+.rui-card--boxed { padding: 20px 24px 28px; border: 1px solid var(--rui-fg); background: var(--rui-surface); }
+.rui-card__title { display: flex; align-items: baseline; gap: 14px; margin: 0 0 40px; font: 12px/1.6 var(--rui-font-mono); letter-spacing: .02em; color: var(--rui-quiet); }
+.rui-card--boxed .rui-card__title { margin-bottom: 28px; }
+.rui-card__index { flex: none; padding: 0 7px; border-radius: var(--rui-tag-radius); background: var(--rui-fg); color: var(--rui-bg); }
 
 /* stat */
-.lui-stat { display: grid; gap: 8px; font-family: var(--lui-font-sans); color: var(--lui-fg); }
-.lui-stat__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0; }
-.lui-stat__value { font-size: 64px; font-weight: var(--lui-brand-weight); line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.lui-stat__unit { margin-left: .08em; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: var(--lui-quiet); }
-.lui-stat__label { font: 12px/1.6 var(--lui-font-mono); letter-spacing: .02em; color: var(--lui-quiet); }
+.rui-stat { display: grid; gap: 8px; font-family: var(--rui-font-sans); color: var(--rui-fg); }
+.rui-stat__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0; }
+.rui-stat__value { font-size: 64px; font-weight: var(--rui-brand-weight); line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.rui-stat__unit { margin-left: .08em; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: var(--rui-quiet); }
+.rui-stat__label { font: 12px/1.6 var(--rui-font-mono); letter-spacing: .02em; color: var(--rui-quiet); }
 
 /* outline text: shadows, because a text stroke shows the overlaps inside variable font letters */
-.lui-outline-text { --w: 1px; color: var(--lui-bg); text-shadow: calc(var(--w) * -1) calc(var(--w) * -1) 0 var(--lui-fg), var(--w) calc(var(--w) * -1) 0 var(--lui-fg), calc(var(--w) * -1) var(--w) 0 var(--lui-fg), var(--w) var(--w) 0 var(--lui-fg); }
-.lui-outline-text--heavy { --w: 1.5px; }
-.lui-outline-text--fill { transition: color .4s; }
-.lui-outline-text--fill:hover { color: var(--lui-fg); }
+.rui-outline-text { --w: 1px; color: var(--rui-bg); text-shadow: calc(var(--w) * -1) calc(var(--w) * -1) 0 var(--rui-fg), var(--w) calc(var(--w) * -1) 0 var(--rui-fg), calc(var(--w) * -1) var(--w) 0 var(--rui-fg), var(--w) var(--w) 0 var(--rui-fg); }
+.rui-outline-text--heavy { --w: 1.5px; }
+.rui-outline-text--fill { transition: color .4s; }
+.rui-outline-text--fill:hover { color: var(--rui-fg); }
 
-:is(.lui-rail__brand, .lui-rail__link):focus-visible { outline: 2px solid var(--lui-fg); outline-offset: 3px; }
+:is(.rui-rail__brand, .rui-rail__link):focus-visible { outline: 2px solid var(--rui-fg); outline-offset: 3px; }
 
 @media (max-width: 760px) {
-  :root { --lui-rail-width: 0px; }
-  .lui-rail { display: none; }
-  .lui-terminal__pre { padding: 24px 16px; font-size: 13px; }
-  .lui-terminal .lui-code__bar { padding-inline: 16px; }
+  :root { --rui-rail-width: 0px; }
+  .rui-rail { display: none; }
+  .rui-terminal__pre { padding: 24px 16px; font-size: 13px; }
+  .rui-terminal .rui-code__bar { padding-inline: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lui-ticker__group { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 12px; min-width: 0; animation: none; }
-  .lui-ticker__group--copy { display: none; }
-  .lui-terminal__caret { animation: none; }
-  .lui-terminal__rest { opacity: 1; }
-  .lui-outline-text--fill { transition: none; }
+  .rui-ticker__group { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 12px; min-width: 0; animation: none; }
+  .rui-ticker__group--copy { display: none; }
+  .rui-terminal__caret { animation: none; }
+  .rui-terminal__rest { opacity: 1; }
+  .rui-outline-text--fill { transition: none; }
 }

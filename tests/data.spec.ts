@@ -13,7 +13,7 @@ for (const look of ["paper", "ink"]) {
       const { violations } = await new AxeBuilder({ page }).include("#data").include("#steps").analyze();
       expect(violations).toEqual([]);
       const wide = await page.evaluate(() =>
-        [...document.querySelectorAll(":is(#data, #steps) [class*='lui-']")]
+        [...document.querySelectorAll(":is(#data, #steps) [class*='rui-']")]
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 || el.getBoundingClientRect().left < -0.5)
           .map((el) => el.className));
       expect(wide).toEqual([]);
@@ -100,7 +100,7 @@ test("steps mark what is done and what is current", async ({ page }) => {
 test("unit grid is one tab stop, and Escape closes the hint", async ({ page }) => {
   await page.goto("/");
   const grid = page.getByRole("list", { name: "First version" });
-  const tip = page.locator(".lui-unit-grid__tip");
+  const tip = page.locator(".rui-unit-grid__tip");
   await grid.getByRole("button").first().focus();
   await expect(tip).toContainText("Read scanned pages");
   await page.keyboard.press("ArrowRight");

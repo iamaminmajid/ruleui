@@ -1,23 +1,23 @@
-# Light UI
+# Rule UI
 
-A small black and white React library: 48 components, one stylesheet, no dependencies beyond React. The name is provisional.
+A small black and white React library: 48 components, one stylesheet, no dependencies beyond React.
 
 ## Use
 
 ```tsx
-import { Button } from "light-ui";
-import "light-ui/styles.css";
+import { Button } from "ruleui";
+import "ruleui/styles.css";
 
-<html data-lui="paper">   {/* or "ink" */}
+<html data-rui="paper">   {/* or "ink" */}
 <Button href="/work">See the work</Button>
 ```
 
 - `paper`: near-black on off-white, round tags. From aminmajid.com.
 - `ink`: pure black on white, heavier headings, square tags. From the light version of agentstrap.dev.
 
-`data-lui` works on `<html>` or on any wrapper. Override any `--lui-*` variable in `src/styles/tokens.css` to adjust a look.
+`data-rui` works on `<html>` or on any wrapper. Override any `--rui-*` variable in `src/styles/tokens.css` to adjust a look.
 
-The library names Inter and JetBrains Mono but does not load them. Load them in your site, or set `--lui-font-sans` and `--lui-font-mono`.
+The library names Inter and JetBrains Mono but does not load them. Load them in your site, or set `--rui-font-sans` and `--rui-font-mono`.
 
 ## Components
 
@@ -45,8 +45,3 @@ npm test              # all browser tests: keyboard, contrast, motion and layout
 npm run test:install  # installs the package in fresh Next.js and Vite apps
 npm run build         # writes dist/
 ```
-
-## Rename it
-
-1. Change `name` in `package.json`, the `light-ui` paths in `tsconfig.json`, `demo/` and this file.
-2. To change the `lui` prefix too, replace `lui-` and `data-lui` across `src`, `demo`, `tests` and `scripts`, plus `lui:` in `src/raise-cursor.ts` and `dataset.lui` in the demo.

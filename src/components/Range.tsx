@@ -83,7 +83,7 @@ export function Range({
       {...(pair && { role: "group", "aria-label": label, "aria-labelledby": label === undefined ? field?.labelId : undefined })}
       {...root}
     >
-      <div className={cls("range__line")} style={{ "--lui-from": from, "--lui-to": to } as CSSProperties}>
+      <div className={cls("range__line")} style={{ "--rui-from": from, "--rui-to": to } as CSSProperties}>
         <span className={cls("range__fill")} />
         {values.map((n, i) => (
           <input

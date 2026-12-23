@@ -37,7 +37,7 @@ export function Ticker({
   return (
     <div
       className={cx(cls("ticker", hasWindow && "ticker--window", tilted && "ticker--tilted", paused && "ticker--paused"), className)}
-      style={{ "--lui-ticker-duration": `${duration}s`, ...style } as CSSProperties}
+      style={{ "--rui-ticker-duration": `${duration}s`, ...style } as CSSProperties}
       {...rest}
     >
       <div className={cls("ticker__band")}>

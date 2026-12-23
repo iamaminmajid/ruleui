@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 for (const look of ["paper", "ink"]) {
   test(`${look}: no accessibility violations, contrast included`, async ({ page }) => {
     await page.goto(`/?look=${look}`);
-    await expect(page.locator("html")).toHaveAttribute("data-lui", look);
+    await expect(page.locator("html")).toHaveAttribute("data-rui", look);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 
@@ -20,11 +20,11 @@ for (const look of ["paper", "ink"]) {
     test(`${look}: nothing overflows at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(`/?look=${look}`);
-      await expect(page.getByRole("heading", { name: "Light UI." })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Rule UI." })).toBeVisible();
       // The page clips sideways overflow, so measure the components themselves.
       const wide = await page.evaluate(() =>
-        [...document.querySelectorAll("[class*='lui-']")]
-          .filter((el) => !el.closest(".lui-cursor, .lui-code--raised, .lui-ticker, dialog, pre"))
+        [...document.querySelectorAll("[class*='rui-']")]
+          .filter((el) => !el.closest(".rui-cursor, .rui-code--raised, .rui-ticker, dialog, pre"))
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5)
           .map((el) => el.className));
       expect(wide).toEqual([]);
@@ -101,7 +101,7 @@ test("filters narrow the list", async ({ page }) => {
 
 test("cursor follows the mouse, grows on links, rises above a dialog and goes idle", async ({ page }) => {
   await page.goto("/");
-  const ring = page.locator(".lui-cursor__ring");
+  const ring = page.locator(".rui-cursor__ring");
   const button = page.getByRole("button", { name: "Get started" });
   await button.hover();
   await expect(ring).toHaveCSS("opacity", "1");
@@ -118,7 +118,7 @@ test("cursor follows the mouse, grows on links, rises above a dialog and goes id
   });
   await page.getByRole("button", { name: /Ledger/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { order: string[] }).order.at(-1))).toBe("lui-cursor");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { order: string[] }).order.at(-1))).toBe("rui-cursor");
 
   // The ring needs a number of frames to catch up, which takes longer on a busy machine.
   await expect.poll(() => page.evaluate(async () => {
@@ -138,12 +138,12 @@ test("reduced motion turns off movement", async ({ page }) => {
   await button.hover();
   await expect(button).toHaveCSS("transform", "none");
   await page.getByRole("button", { name: /Ledger/ }).click();
-  await expect(page.locator(".lui-dialog__panel")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".rui-dialog__panel")).toHaveCSS("animation-name", "none");
 });
 
 test("touch screens keep the normal cursor", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   await page.goto(baseURL!);
-  await expect(page.getByRole("heading", { name: "Light UI." })).toBeVisible();
-  await expect(page.locator("html")).not.toHaveClass(/lui-cursor-on/);
+  await expect(page.getByRole("heading", { name: "Rule UI." })).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/rui-cursor-on/);
 });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Alert, Button, Dialog, Label, Menu, Meter, Popover, ProgressBar, SectionHead, Skeleton, Spinner, toast, Toaster, Tooltip,
-} from "light-ui";
+} from "ruleui";
 
 export default function Overlays() {
   const [sent, setSent] = useState(20);

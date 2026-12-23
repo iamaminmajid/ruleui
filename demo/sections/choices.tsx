@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Checkbox, Label, RadioGroup, Range, SectionHead, Switch } from "light-ui";
+import { Button, Checkbox, Label, RadioGroup, Range, SectionHead, Switch } from "ruleui";
 
 const FIELDS = ["Supplier", "Total", "Due date"];
 

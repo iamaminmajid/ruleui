@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Checkbox, Field, FileInput, NumberInput, RadioGroup, Range, SectionHead, Select, TextArea, TextInput } from "light-ui";
+import { Button, Checkbox, Field, FileInput, NumberInput, RadioGroup, Range, SectionHead, Select, TextArea, TextInput } from "ruleui";
 
 export default function Forms() {
   const [email, setEmail] = useState("amin@");

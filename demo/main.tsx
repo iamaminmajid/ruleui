@@ -2,8 +2,8 @@ import { StrictMode, type ComponentType, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Button, CodeBlock, Cursor, Dialog, Figure, FilterPills, Footer, Header, Label, Row, RowList, SectionHead, Tabs, Tag, TextLink,
-} from "light-ui";
-import "light-ui/styles.css";
+} from "ruleui";
+import "ruleui/styles.css";
 import "./demo.css";
 
 const LOOKS = [{ value: "paper", label: "Paper" }, { value: "ink", label: "Ink" }];
@@ -30,7 +30,7 @@ function App() {
   const [look, setLook] = useState(() => new URLSearchParams(location.search).get("look") === "ink" ? "ink" : "paper");
   const [kind, setKind] = useState("All");
   const [open, setOpen] = useState<(typeof PROJECTS)[number] | null>(null);
-  useEffect(() => { document.documentElement.dataset.lui = look; }, [look]);
+  useEffect(() => { document.documentElement.dataset.rui = look; }, [look]);
 
   const shown = PROJECTS.filter((p) => kind === "All" || p.kind === kind);
   const count = (k: string) => PROJECTS.filter((p) => p.kind === k).length;
@@ -39,13 +39,13 @@ function App() {
     <div className="wrap">
       <Cursor />
       <Header
-        brand="Light UI" brandHref="#top"
+        brand="Rule UI" brandHref="#top"
         links={[{ label: "Overview", href: "#top", current: true }, { label: "Actions", href: "#actions" }, { label: "Lists", href: "#lists" }, { label: "Tabs", href: "#tabs" }]}
       />
       <main>
         <section className="hero" id="top">
           <Label as="p" quiet>48 components, two looks</Label>
-          <h1>Light UI.</h1>
+          <h1>Rule UI.</h1>
           <p className="lead">A small black and white React library. Switch the look to compare.</p>
           <FilterPills label="Look" options={LOOKS} value={look} onChange={setLook} />
         </section>
@@ -109,13 +109,13 @@ function App() {
                 <Figure framed number={1} caption="framed"><Picture /></Figure>
                 <Figure number={2} caption="open, with a line above the caption."><Picture /></Figure>
               </div>
-              <CodeBlock code={'import { Button } from "light-ui";\nimport "light-ui/styles.css";'} />
+              <CodeBlock code={'import { Button } from "ruleui";\nimport "ruleui/styles.css";'} />
             </div>
           </SectionHead>
         </section>
         {SECTIONS.map(([file, { default: Section }]) => <Section key={file} />)}
       </main>
-      <Footer className="end"><span>Light UI</span><a href="#top">↑ back to top</a></Footer>
+      <Footer className="end"><span>Rule UI</span><a href="#top">↑ back to top</a></Footer>
 
       <Dialog open={!!open} onClose={() => setOpen(null)} title={open?.name} kicker={open && `${open.kind} · ${open.meta}`}>
         <p className="panel-text">{open?.text}</p>

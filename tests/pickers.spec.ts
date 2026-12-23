@@ -57,7 +57,7 @@ test("combobox list is as wide as its box, and reset clears it", async ({ page }
   await page.goto("/");
   const box = pickers(page).getByRole("combobox", { name: "Country" });
   await box.click();
-  const widths = await pickers(page).locator(".lui-combobox, .lui-combobox__panel").evaluateAll((els) => els.slice(0, 2).map((el) => Math.round(el.getBoundingClientRect().width)));
+  const widths = await pickers(page).locator(".rui-combobox, .rui-combobox__panel").evaluateAll((els) => els.slice(0, 2).map((el) => Math.round(el.getBoundingClientRect().width)));
   expect(widths[0]).toBe(widths[1]);
   await pickers(page).getByRole("option", { name: "Italy" }).click();
   await pickers(page).getByRole("button", { name: "Reset" }).click();
@@ -112,7 +112,7 @@ test("pickers fit on a small phone", async ({ page }) => {
   await page.goto("/");
   for (const open of [pickers(page).getByRole("combobox", { name: "Country" }), pickers(page).getByRole("button", { name: "Calendar" })]) {
     await open.click();
-    const box = (await pickers(page).locator(".lui-popover:popover-open").boundingBox())!;
+    const box = (await pickers(page).locator(".rui-popover:popover-open").boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(320);
     await page.keyboard.press("Escape");

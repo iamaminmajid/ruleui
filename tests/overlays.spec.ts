@@ -14,7 +14,7 @@ for (const look of ["paper", "ink"]) {
     await check("#feedback");
     await button(page, "Show a toast").click();
     await expect(page.getByRole("status").filter({ hasText: "Saved" })).toBeVisible();
-    await check(".lui-toaster");
+    await check(".rui-toaster");
     await button(page, "Share").click();
     await expect(page.getByRole("group", { name: "Share" })).toBeVisible();
     await check("#overlays");
@@ -45,19 +45,19 @@ for (const look of ["paper", "ink"]) {
       };
       for (const name of ["Share", "Actions"]) {
         await button(page, name).click();
-        await expect(page.locator(".lui-popover:popover-open")).toBeVisible();
-        await inside(".lui-popover:popover-open");
+        await expect(page.locator(".rui-popover:popover-open")).toBeVisible();
+        await inside(".rui-popover:popover-open");
         await page.keyboard.press("Escape");
-        await expect(page.locator(".lui-popover:popover-open")).toHaveCount(0);
+        await expect(page.locator(".rui-popover:popover-open")).toHaveCount(0);
       }
       await button(page, "Run checks").focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
       await expect(page.getByRole("tooltip")).toBeVisible();
-      await inside(".lui-tooltip:popover-open");
+      await inside(".rui-tooltip:popover-open");
       await button(page, "Show a toast").click();
-      await expect(page.locator(".lui-toast")).toBeVisible();
-      await inside(".lui-toast");
+      await expect(page.locator(".rui-toast")).toBeVisible();
+      await inside(".rui-toast");
     });
   }
 }
@@ -190,7 +190,7 @@ test("menu follows the mouse, and a dialog opened from it gives focus back to th
   });
   await button(page, "Keep").click();
   await expect(page.getByText("Name kept")).toBeVisible();
-  expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened)).toEqual(["lui-toaster", "lui-cursor"]);
+  expect(await page.evaluate(() => (window as unknown as { opened: string[] }).opened)).toEqual(["rui-toaster", "rui-cursor"]);
 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
@@ -200,7 +200,7 @@ test("menu follows the mouse, and a dialog opened from it gives focus back to th
 test("tooltip shows on hover and keyboard focus, stays under the pointer and describes its button", async ({ page }) => {
   await page.goto("/");
   const trigger = button(page, "Run checks");
-  const tip = page.locator("#overlays .lui-tooltip");
+  const tip = page.locator("#overlays .rui-tooltip");
   await expect(trigger).toHaveAccessibleDescription(/all 19 checks/);
   await expect(tip).toBeHidden();
   await trigger.hover();
@@ -223,7 +223,7 @@ test("tooltip shows on hover and keyboard focus, stays under the pointer and des
 test("toasts go away by themselves, wait while hovered and can be dismissed", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
-  const toasts = page.locator(".lui-toast");
+  const toasts = page.locator(".rui-toast");
   await button(page, "Show a toast").click();
   await expect(toasts).toHaveCount(1);
   await page.clock.runFor(6100);

@@ -8,8 +8,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
-// LUI_PORT keeps runs in different worktrees apart.
-const base = Number(process.env.LUI_PORT ?? 5199) + 100;
+// RUI_PORT keeps runs in different worktrees apart.
+const base = Number(process.env.RUI_PORT ?? 5199) + 100;
 const run = promisify(execFile);
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const work = mkdtempSync(join(tmpdir(), "library-install-"));
@@ -36,7 +36,7 @@ const apps = {
     files: {
       "app/demo.tsx": demo,
       "app/layout.tsx": `import "${name}/styles.css";
-export default function Layout({ children }: { children: React.ReactNode }) { return <html lang="en" data-lui="ink"><body>{children}</body></html>; }`,
+export default function Layout({ children }: { children: React.ReactNode }) { return <html lang="en" data-rui="ink"><body>{children}</body></html>; }`,
       // A server component, passing Next's Link in.
       "app/page.tsx": `import Link from "next/link";
 import { Header, Row, RowList, TextLink } from "${name}";
@@ -50,7 +50,7 @@ export default function Page() { return <><Header brand="App" linkAs={Link} link
     build: ["vite", "build"],
     start: ["vite", "preview", "--port", String(base + 1), "--strictPort"],
     files: {
-      "index.html": `<!DOCTYPE html><html lang="en" data-lui="ink"><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>`,
+      "index.html": `<!DOCTYPE html><html lang="en" data-rui="ink"><body><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>`,
       "demo.tsx": demo,
       "main.tsx": `import { createRoot } from "react-dom/client"; import "${name}/styles.css"; import Demo from "./demo";
 createRoot(document.getElementById("root")!).render(<Demo />);`,
@@ -88,7 +88,7 @@ async function testApp(kind, browser) {
     await page.getByRole("tabpanel").getByText("second").waitFor();
     await page.getByRole("button", { name: "Open" }).click();
     await page.getByRole("dialog", { name: "Hello" }).waitFor();
-    const background = await page.locator(".lui-button").evaluate((el) => getComputedStyle(el).backgroundColor);
+    const background = await page.locator(".rui-button").evaluate((el) => getComputedStyle(el).backgroundColor);
     if (background !== "rgb(0, 0, 0)") errors.push(`styles missing: button is ${background}`);
     if (errors.length) throw new Error(`${kind}: ${errors.join("; ")}`);
     console.log(`${kind}: installs, builds and runs`);

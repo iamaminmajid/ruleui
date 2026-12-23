@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Accordion, CheckList, Dialog, Label, Pagination, SectionHead, Steps, Table, Tag, UnitGrid } from "light-ui";
+import { Accordion, CheckList, Dialog, Label, Pagination, SectionHead, Steps, Table, Tag, UnitGrid } from "ruleui";
 
 const ARCHIVE = [
   { year: 2025, name: "Atlas", text: "Route planning for field teams.", type: "Mobile app", hours: 420 },
