@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 import { Label } from "./Label.js";
 
@@ -15,10 +15,10 @@ export interface SectionHeadProps extends Omit<HTMLAttributes<HTMLElement>, "tit
 }
 
 /** "(01) Work" on the left, with a big title, content or both on the right. */
-export function SectionHead({ index, label, title, level = 2, children, className, ...rest }: SectionHeadProps) {
+export const SectionHead = forwardRef<HTMLDivElement, SectionHeadProps>(function SectionHead({ index, label, title, level = 2, children, className, ...rest }, ref) {
   const Heading = `h${level}` as "h1" | "h2" | "h3";
   return (
-    <div className={cx(cls("section-head"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("section-head"), className)} {...rest}>
       <Label as={title ? "p" : Heading} quiet={!!title} className={cls("section-head__label")}>
         {index ? `(${index}) ${label}` : label}
       </Label>
@@ -28,4 +28,4 @@ export function SectionHead({ index, label, title, level = 2, children, classNam
       </div>
     </div>
   );
-}
+});

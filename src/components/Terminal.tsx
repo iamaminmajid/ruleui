@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface TerminalCommand {
@@ -20,7 +20,7 @@ export interface TerminalProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
 }
 
 /** Commands that type themselves once scrolled into view. Screen readers get the full text from the start. */
-export function Terminal({ commands, title, note, prompt = "$", speed = 22, className, ...rest }: TerminalProps) {
+export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(function Terminal({ commands, title, note, prompt = "$", speed = 22, className, ...rest }, ref) {
   const text = commands
     .flatMap(({ command, output }) => [`${prompt} ${command}`, ...(output ? output.split("\n").map((line) => `  ${line}`) : [])])
     .join("\n");
@@ -54,7 +54,7 @@ export function Terminal({ commands, title, note, prompt = "$", speed = 22, clas
   }, [seen, speed, text]);
 
   return (
-    <div className={cx(cls("code", "terminal"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("code", "terminal"), className)} {...rest}>
       {(title || note) && (
         <div className={cls("code__bar")}>
           <span>{title}</span>
@@ -71,4 +71,4 @@ export function Terminal({ commands, title, note, prompt = "$", speed = 22, clas
       </pre>
     </div>
   );
-}
+});

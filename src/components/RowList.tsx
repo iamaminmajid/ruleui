@@ -1,12 +1,13 @@
-import type { ElementType, HTMLAttributes, MouseEventHandler, ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type MouseEventHandler, type ReactNode, type Ref } from "react";
 import { cls, cx } from "../cx.js";
 
 /** Lined list. Put Row components inside. */
-export function RowList({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
-  return <ul className={cx(cls("row-list"), className)} {...rest} />;
-}
+export const RowList = forwardRef<HTMLUListElement, HTMLAttributes<HTMLUListElement>>(function RowList({ className, ...rest }, ref) {
+  return <ul ref={ref} className={cx(cls("row-list"), className)} {...rest} />;
+});
 
-export interface RowProps {
+/** Other props, such as id and data-*, go on the link, button or box inside the list item. So does the ref. */
+export interface RowProps extends Omit<HTMLAttributes<HTMLElement>, "title" | "children" | "onClick"> {
   title: ReactNode;
   description?: ReactNode;
   /** Number or date on the left. */
@@ -26,10 +27,9 @@ export interface RowProps {
   opensDialog?: boolean;
   /** Link component, such as Next.js Link. */
   as?: ElementType;
-  className?: string;
 }
 
-export function Row({ title, description, lead, media, tags, meta, href, external, onClick, opensDialog, as: Link = "a", className }: RowProps) {
+export const Row = forwardRef<HTMLElement, RowProps>(function Row({ title, description, lead, media, tags, meta, href, external, onClick, opensDialog, as: Link = "a", className, ...rest }, ref) {
   const clickable = href !== undefined || !!onClick;
   const classes = cx(cls("row", clickable && "row--clickable"), className);
   const body = (
@@ -50,12 +50,12 @@ export function Row({ title, description, lead, media, tags, meta, href, externa
   return (
     <li className={cls("row-list__item")}>
       {href !== undefined ? (
-        <Link className={classes} href={href} onClick={onClick} {...(external && { target: "_blank", rel: "noopener noreferrer" })}>{body}</Link>
+        <Link ref={ref} className={classes} href={href} onClick={onClick} {...(external && { target: "_blank", rel: "noopener noreferrer" })} {...rest}>{body}</Link>
       ) : onClick ? (
-        <button type="button" className={classes} onClick={onClick} aria-haspopup={opensDialog ? "dialog" : undefined}>{body}</button>
+        <button ref={ref as Ref<HTMLButtonElement>} type="button" className={classes} onClick={onClick} aria-haspopup={opensDialog ? "dialog" : undefined} {...rest}>{body}</button>
       ) : (
-        <div className={classes}>{body}</div>
+        <div ref={ref as Ref<HTMLDivElement>} className={classes} {...rest}>{body}</div>
       )}
     </li>
   );
-}
+});

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
@@ -11,9 +11,9 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
   raised?: boolean;
 }
 
-export function CodeBlock({ code, title, note, raised, className, ...rest }: CodeBlockProps) {
+export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock({ code, title, note, raised, className, ...rest }, ref) {
   return (
-    <div className={cx(cls("code", raised && "code--raised"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("code", raised && "code--raised"), className)} {...rest}>
       {(title || note) && (
         <div className={cls("code__bar")}>
           <span>{title}</span>
@@ -26,4 +26,4 @@ export function CodeBlock({ code, title, note, raised, className, ...rest }: Cod
       </pre>
     </div>
   );
-}
+});

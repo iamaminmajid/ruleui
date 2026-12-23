@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface TabItem {
@@ -25,7 +25,7 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChang
 }
 
 /** Arrow keys, Home and End move between tabs. */
-export function Tabs({ items, label, orientation = "horizontal", value, defaultValue, onChange, className, ...rest }: TabsProps) {
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs({ items, label, orientation = "horizontal", value, defaultValue, onChange, className, ...rest }, ref) {
   const uid = useId();
   const list = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue ?? items[0]?.id);
@@ -60,7 +60,7 @@ export function Tabs({ items, label, orientation = "horizontal", value, defaultV
   };
 
   return (
-    <div className={cx(cls("tabs", `tabs--${orientation}`), className)} {...rest}>
+    <div ref={ref} className={cx(cls("tabs", `tabs--${orientation}`), className)} {...rest}>
       <div ref={list} role="tablist" aria-label={label} aria-orientation={orientation} className={cls("tabs__list")} onKeyDown={onKeyDown}>
         {items.map((t) => {
           const on = t === active;
@@ -88,4 +88,4 @@ export function Tabs({ items, label, orientation = "horizontal", value, defaultV
       </div>
     </div>
   );
-}
+});

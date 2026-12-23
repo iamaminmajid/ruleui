@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ElementType, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useImperativeHandle, useRef, type ElementType, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { findTrigger, returnFocus, useAnchored, usePopoverTrigger, type Placement } from "../anchored.js";
 import { cls, cx } from "../cx.js";
 
@@ -15,7 +15,8 @@ export interface MenuItem {
   disabled?: boolean;
 }
 
-export interface MenuProps extends Placement {
+/** Other props, such as id and data-*, go on the menu itself. */
+export interface MenuProps extends Placement, Omit<HTMLAttributes<HTMLDivElement>, "children" | "popover" | "role" | "tabIndex"> {
   /** The button that opens it. Must render a <button>, such as Button without an href. */
   trigger: ReactNode;
   /** Names the menu for screen readers. */
@@ -23,13 +24,15 @@ export interface MenuProps extends Placement {
   items: MenuItem[];
   /** Link component for items with an href, such as Next.js Link. */
   linkAs?: ElementType;
-  className?: string;
 }
 
 /** Arrow keys, Home, End and typing a letter move between items. Up and Down also open it from the button. */
-export function Menu({ trigger, label, items, linkAs: Link = "a", side, align, className }: MenuProps) {
+export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
+  { trigger, label, items, linkAs: Link = "a", side, align, className, onKeyDown, onPointerLeave, ...rest }, ref,
+) {
   const wrapper = useRef<HTMLSpanElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => panel.current!, []);
   const openAtEnd = useRef(false);
   const rows = () => [...panel.current!.querySelectorAll<HTMLElement>('[role="menuitem"]')];
 
@@ -55,8 +58,9 @@ export function Menu({ trigger, label, items, linkAs: Link = "a", side, align, c
     panel.current?.showPopover();
   };
 
-  const onMenuKey = (e: KeyboardEvent) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onMenuKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     // Focus is back on the button before the browser moves it on.
     if (e.key === "Tab") return close();
     const all = rows();
@@ -82,13 +86,14 @@ export function Menu({ trigger, label, items, linkAs: Link = "a", side, align, c
       <span ref={wrapper} className={cls("anchor")} onKeyDown={onTriggerKey}>{trigger}</span>
       <div
         ref={panel}
+        aria-label={label}
+        {...rest}
         popover="auto"
         role="menu"
-        aria-label={label}
         tabIndex={-1}
         className={cx(cls("popover", "menu"), className)}
         onKeyDown={onMenuKey}
-        onPointerLeave={() => open && panel.current?.focus({ preventScroll: true })}
+        onPointerLeave={(e) => { onPointerLeave?.(e); if (open) panel.current?.focus({ preventScroll: true }); }}
       >
         {items.map((item) => {
           const shared = {
@@ -119,4 +124,4 @@ export function Menu({ trigger, label, items, linkAs: Link = "a", side, align, c
       </div>
     </>
   );
-}
+});

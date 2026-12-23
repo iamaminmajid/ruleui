@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
@@ -12,10 +12,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
 }
 
 /** Titled box for any content. */
-export function Card({ title, index, level = 3, boxed, className, children, ...rest }: CardProps) {
+export const Card = forwardRef<HTMLElement, CardProps>(function Card({ title, index, level = 3, boxed, className, children, ...rest }, ref) {
   const Heading = `h${level}` as "h2" | "h3" | "h4";
   return (
-    <article className={cx(cls("card", boxed && "card--boxed"), className)} {...rest}>
+    <article ref={ref} className={cx(cls("card", boxed && "card--boxed"), className)} {...rest}>
       <Heading className={cls("card__title")}>
         {index !== undefined && <><span className={cls("card__index")}>{index}</span>{" "}</>}
         <span>{title}</span>
@@ -23,4 +23,4 @@ export function Card({ title, index, level = 3, boxed, className, children, ...r
       {children}
     </article>
   );
-}
+});

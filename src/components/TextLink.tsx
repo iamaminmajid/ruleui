@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ElementType } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ElementType } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -8,11 +8,11 @@ export interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   as?: ElementType;
 }
 
-export function TextLink({ external, as: Tag = "a", className, children, ...rest }: TextLinkProps) {
+export const TextLink = forwardRef<HTMLAnchorElement, TextLinkProps>(function TextLink({ external, as: Tag = "a", className, children, ...rest }, ref) {
   return (
-    <Tag className={cx(cls("text-link"), className)} {...(external && { target: "_blank", rel: "noopener noreferrer" })} {...rest}>
+    <Tag ref={ref} className={cx(cls("text-link"), className)} {...(external && { target: "_blank", rel: "noopener noreferrer" })} {...rest}>
       {children}
       {external && <span aria-hidden="true"> ↗</span>}
     </Tag>
   );
-}
+});

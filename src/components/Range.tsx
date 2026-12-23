@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { forwardRef, useEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactElement, type Ref, type RefAttributes } from "react";
 import { cls, cx } from "../cx.js";
 import { useField, useFieldProps } from "../field-context.js";
 
@@ -37,14 +37,12 @@ export interface RangePairProps extends Shared {
 export type RangeProps = RangeSingleProps | RangePairProps;
 
 /** Drag to a value. Give it a pair, such as defaultValue={[20, 80]}, to drag between two. */
-export function Range(props: RangeSingleProps): React.JSX.Element;
-export function Range(props: RangePairProps): React.JSX.Element;
-export function Range({
+export const Range = forwardRef(function Range({
   label, min = 0, max = 100, step = 1, format, showValue = true, name, value, defaultValue, onChange, className,
   handleLabels = ["Minimum", "Maximum"], ...rest
 }: Omit<RangePairProps, "value" | "defaultValue" | "onChange"> & {
   value?: number | RangePair; defaultValue?: number | RangePair; onChange?: (value: never) => void;
-}) {
+}, ref: Ref<HTMLDivElement>) {
   const field = useField();
   const { id, disabled, required: _required, "aria-describedby": describedBy, "aria-invalid": invalid, ...root } =
     useFieldProps<typeof rest & { required?: boolean }>(rest);
@@ -79,6 +77,7 @@ export function Range({
 
   return (
     <div
+      ref={ref}
       className={cx(cls("range", pair && "range--pair", disabled && "range--disabled"), className)}
       {...(pair && { role: "group", "aria-label": label, "aria-labelledby": label === undefined ? field?.labelId : undefined })}
       {...root}
@@ -111,4 +110,7 @@ export function Range({
       {showValue && <span className={cls("range__value")} aria-hidden="true">{values.map(text).join(" – ")}</span>}
     </div>
   );
-}
+}) as {
+  (props: RangeSingleProps & RefAttributes<HTMLDivElement>): ReactElement;
+  (props: RangePairProps & RefAttributes<HTMLDivElement>): ReactElement;
+};

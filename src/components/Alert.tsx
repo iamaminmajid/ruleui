@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
@@ -9,9 +9,9 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
   title?: ReactNode;
 }
 
-export function Alert({ tone = "note", label = tone === "error" ? "Error" : "Note", title, children, className, ...rest }: AlertProps) {
+export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert({ tone = "note", label = tone === "error" ? "Error" : "Note", title, children, className, ...rest }, ref) {
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={cx(cls("alert", tone === "error" && "alert--error"), className)} {...rest}>
+    <div ref={ref} role={tone === "error" ? "alert" : "status"} className={cx(cls("alert", tone === "error" && "alert--error"), className)} {...rest}>
       <span className={cls("alert__label")}>{label}</span>
       <div className={cls("alert__body")}>
         {title && <p className={cls("alert__title")}>{title}</p>}
@@ -19,4 +19,4 @@ export function Alert({ tone = "note", label = tone === "error" ? "Error" : "Not
       </div>
     </div>
   );
-}
+});

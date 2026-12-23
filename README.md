@@ -4,6 +4,12 @@ A small black and white React library: 48 components, one stylesheet, no depende
 
 ## Use
 
+```bash
+npm install ruleui
+```
+
+Works with React 18 and 19.
+
 ```tsx
 import { Button } from "ruleui";
 import "ruleui/styles.css";
@@ -15,7 +21,7 @@ import "ruleui/styles.css";
 - `paper`: near-black on off-white, round tags. From aminmajid.com.
 - `ink`: pure black on white, heavier headings, square tags. From the light version of agentstrap.dev.
 
-`data-rui` works on `<html>` or on any wrapper. Override any `--rui-*` variable in `src/styles/tokens.css` to adjust a look.
+`data-rui` works on `<html>` or on any wrapper. Set any `--rui-*` variable in your own CSS, after the import, to adjust a look. They are listed at the top of `ruleui/styles.css`.
 
 The library names Inter and JetBrains Mono but does not load them. Load them in your site, or set `--rui-font-sans` and `--rui-font-mono`.
 
@@ -32,7 +38,7 @@ The library names Inter and JetBrains Mono but does not load them. Load them in 
 
 Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`. Mount one `Toaster` per page, then call `toast()` from anywhere.
 
-Props are documented in each file in `src/components`. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
+Your editor shows what each prop does. Every component takes a `ref` except `Cursor`, and passes extra props such as `id` and `data-*` to its main element. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
 
 ## Work on it
 
@@ -42,6 +48,10 @@ Needs Node 22.12 or later (`nvm use`) and Google Chrome for the tests.
 npm install
 npm run dev           # demo at http://localhost:5199, add ?look=ink for the other look
 npm test              # all browser tests: keyboard, contrast, motion and layout checks
-npm run test:install  # installs the package in fresh Next.js and Vite apps
+npm run test:install  # installs the package in fresh Next.js, React 19 and React 18 apps
 npm run build         # writes dist/
 ```
+
+## Licence
+
+MIT

@@ -14,3 +14,5 @@ execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", "tsconfig.build.json"],
 const entry = join(root, "src/styles.css");
 const css = readFileSync(entry, "utf8").replace(/@import "(.+?)";/g, (_, file) => readFileSync(join(root, "src", file), "utf8"));
 writeFileSync(join(dist, "styles.css"), css);
+// TypeScript 6 and later look for types behind every import, stylesheets included.
+writeFileSync(join(dist, "styles.css.d.ts"), "export {};\n");

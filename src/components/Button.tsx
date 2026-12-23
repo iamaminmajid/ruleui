@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ElementType } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type Ref } from "react";
 import { cls, cx } from "../cx.js";
 
 interface Shared {
@@ -13,12 +13,12 @@ export type ButtonAsLink = Shared & AnchorHTMLAttributes<HTMLAnchorElement> & {
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 /** A button, or a link that looks like one when it has an href. */
-export function Button({ variant = "solid", className, ...rest }: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button({ variant = "solid", className, ...rest }, ref) {
   const classes = cx(cls("button", variant !== "solid" && `button--${variant}`), className);
   if (rest.href !== undefined) {
     const { as: Link = "a", ...link } = rest;
-    return <Link className={classes} {...link} />;
+    return <Link ref={ref} className={classes} {...link} />;
   }
   const { as: _as, href: _href, ...button } = rest;
-  return <button type="button" className={classes} {...button} />;
-}
+  return <button ref={ref as Ref<HTMLButtonElement>} type="button" className={classes} {...button} />;
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface RailSection {
@@ -23,7 +23,7 @@ export interface RailProps extends Omit<HTMLAttributes<HTMLElement>, "children">
  * Fixed bar on the left with numbered sections and scroll progress. Hidden on phones.
  * Leave room for it with padding-left: var(--rui-rail-width) on the body; the variable is 0 where the rail is hidden.
  */
-export function Rail({ sections, brand, brandHref = "/", label = "Sections", className, ...rest }: RailProps) {
+export const Rail = forwardRef<HTMLElement, RailProps>(function Rail({ sections, brand, brandHref = "/", label = "Sections", className, ...rest }, ref) {
   const [percent, setPercent] = useState(0);
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
   // A string, so a new array with the same ids does not restart the effect.
@@ -49,7 +49,7 @@ export function Rail({ sections, brand, brandHref = "/", label = "Sections", cla
   }, [ids]);
 
   return (
-    <aside className={cx(cls("rail"), className)} {...rest}>
+    <aside ref={ref} className={cx(cls("rail"), className)} {...rest}>
       {brand && <a className={cls("rail__brand")} href={brandHref}>{brand}</a>}
       <nav className={cls("rail__nav")} aria-label={label}>
         {sections.map((s, i) => (
@@ -64,4 +64,4 @@ export function Rail({ sections, brand, brandHref = "/", label = "Sections", cla
       <span className={cls("rail__percent")} aria-hidden="true">{String(percent).padStart(3, "0")}%</span>
     </aside>
   );
-}
+});

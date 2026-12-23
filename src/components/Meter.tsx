@@ -1,4 +1,4 @@
-import { useId, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -18,14 +18,14 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
 }
 
 /** A score on a fixed scale. For a running task, use ProgressBar. */
-export function Meter({
+export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter({
   label, value, min = 0, max = 100, compare, compareLabel = "compared with", note, worse, format = String, className, ...rest
-}: MeterProps) {
+}, ref) {
   const id = useId();
   const noteId = useId();
   const at = (v: number) => `${max > min ? (Math.min(Math.max(v, min), max) - min) / (max - min) * 100 : 0}%`;
   return (
-    <div className={cx(cls("bar", "meter", worse && "meter--worse"), className)} {...rest}>
+    <div ref={ref} className={cx(cls("bar", "meter", worse && "meter--worse"), className)} {...rest}>
       <div className={cls("bar__head")}>
         <span id={id}>{label}</span>
         <span className={cls("bar__value")}>
@@ -48,4 +48,4 @@ export function Meter({
       </div>
     </div>
   );
-}
+});

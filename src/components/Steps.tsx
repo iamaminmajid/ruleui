@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface StepItem {
@@ -17,9 +17,9 @@ export interface StepsProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
 }
 
 /** Numbered stops on a line. */
-export function Steps({ items, current, orientation = "horizontal", label, className, ...rest }: StepsProps) {
+export const Steps = forwardRef<HTMLDivElement, StepsProps>(function Steps({ items, current, orientation = "horizontal", label, className, ...rest }, ref) {
   return (
-    <div className={cx(cls("steps", `steps--${orientation}`), className)} {...rest}>
+    <div ref={ref} className={cx(cls("steps", `steps--${orientation}`), className)} {...rest}>
       <ol role="list" aria-label={label} className={cls("steps__list")}>
         {items.map((item, i) => {
           const n = i + 1;
@@ -40,4 +40,4 @@ export function Steps({ items, current, orientation = "horizontal", label, class
       </ol>
     </div>
   );
-}
+});

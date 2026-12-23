@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, type HTMLAttributes, type ReactNode } from "react";
 import { cls, cx } from "../cx.js";
 import { useField, useFieldProps } from "../field-context.js";
 import { Choice, choiceProps } from "./Choice.js";
@@ -30,12 +30,13 @@ export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
 }
 
 /** One choice from a few, as stops on a line. */
-export function RadioGroup({ options, label, value, defaultValue, onChange, name, orientation = "vertical", className, ...rest }: RadioGroupProps) {
+export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup({ options, label, value, defaultValue, onChange, name, orientation = "vertical", className, ...rest }, ref) {
   const uid = useId();
   const field = useField();
   const { required, disabled, ...group } = useFieldProps(rest);
   return (
     <div
+      ref={ref}
       role="radiogroup"
       aria-label={label}
       aria-labelledby={label === undefined ? field?.labelId : undefined}
@@ -65,4 +66,4 @@ export function RadioGroup({ options, label, value, defaultValue, onChange, name
       })}
     </div>
   );
-}
+});

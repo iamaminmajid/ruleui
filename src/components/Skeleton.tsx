@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes } from "react";
 import { cls, cx } from "../cx.js";
 
 export interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
@@ -9,12 +9,12 @@ export interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 /** Hidden from screen readers. Put aria-busy on the area that is loading, or a Spinner next to it. */
-export function Skeleton({ lines = 3, height, className, ...rest }: SkeletonProps) {
+export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton({ lines = 3, height, className, ...rest }, ref) {
   return (
-    <div aria-hidden="true" className={cx(cls("skeleton"), className)} {...rest}>
+    <div ref={ref} aria-hidden="true" className={cx(cls("skeleton"), className)} {...rest}>
       {height !== undefined
         ? <span className={cls("skeleton__block")} style={{ height }} />
         : Array.from({ length: lines }, (_, i) => <span key={i} className={cls("skeleton__line")} />)}
     </div>
   );
-}
+});
