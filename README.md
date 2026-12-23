@@ -2,6 +2,8 @@
 
 A small black and white React library: 48 components, one stylesheet, no dependencies beyond React.
 
+See every component in the [live demo](https://ruleui.aminmajid.com).
+
 ## Use
 
 ```bash

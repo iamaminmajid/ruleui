@@ -6,6 +6,8 @@ const src = (file: string) => fileURLToPath(new URL(`../src/${file}`, import.met
 
 export default defineConfig({
   plugins: [react()],
+  // Relative links, so the built page works at the root of a domain and under a path such as /ruleui/.
+  base: "./",
   build: { outDir: "../demo-dist", emptyOutDir: true },
   server: { port: Number(process.env.RUI_PORT ?? 5199), strictPort: true },
   // Same import paths a site uses, pointed at the source.
