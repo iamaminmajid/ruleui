@@ -24,7 +24,7 @@ for (const look of ["paper", "ink"]) {
       // The page clips sideways overflow, so measure the components themselves.
       const wide = await page.evaluate(() =>
         [...document.querySelectorAll("[class*='lui-']")]
-          .filter((el) => !el.closest(".lui-cursor, .lui-code--raised, dialog, pre"))
+          .filter((el) => !el.closest(".lui-cursor, .lui-code--raised, .lui-ticker, dialog, pre"))
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5)
           .map((el) => el.className));
       expect(wide).toEqual([]);

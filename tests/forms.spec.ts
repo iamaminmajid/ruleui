@@ -24,6 +24,18 @@ test("label, hint and error belong to the control", async ({ page }) => {
   await expect(forms(page).getByLabel("Plan")).toBeDisabled();
 });
 
+test("choice controls take their name, hint and error from a Field", async ({ page }) => {
+  await page.goto("/");
+  const delivery = forms(page).getByRole("radiogroup", { name: "Delivery" });
+  await expect(delivery).toHaveAttribute("aria-required", "true");
+  await expect(delivery).toHaveAccessibleDescription(/Pick one/);
+  await expect(forms(page).getByRole("group", { name: "Budget" })).toBeVisible();
+  await expect(forms(page).getByRole("slider", { name: "Minimum" })).toHaveAccessibleDescription("In euros.");
+  await expect(forms(page).getByRole("slider", { name: "Discount" })).toHaveValue("10");
+  await forms(page).getByText("Terms").click();
+  await expect(forms(page).getByRole("checkbox", { name: "Terms" })).toBeChecked();
+});
+
 test("number buttons and keys step, stop at the limits and update React", async ({ page }) => {
   await page.goto("/");
   const seats = forms(page).getByLabel("Seats");
@@ -68,11 +80,12 @@ test("the form submits native values and resets", async ({ page }) => {
   await send.click();
   await expect(forms(page).getByTestId("sent")).toBeEmpty(); // Name is required.
   await forms(page).getByLabel("Name").fill("Amin");
+  await forms(page).getByLabel("Link").check();
   await forms(page).getByLabel("Pack", { exact: true }).selectOption("own");
   await forms(page).getByLabel("Message").fill("Hi");
   await forms(page).locator('input[type="file"]').setInputFiles({ name: "one.pdf", mimeType: "application/pdf", buffer: Buffer.from("x") });
   await send.click();
-  await expect(forms(page).getByTestId("sent")).toHaveText("name=Amin&email=a@b.co&site=&pack=own&seats=2&message=Hi&contract=one.pdf");
+  await expect(forms(page).getByTestId("sent")).toHaveText("name=Amin&email=a@b.co&site=&pack=own&seats=2&delivery=link&budget=20&budget=60&discount=10&message=Hi&contract=one.pdf");
   await forms(page).getByRole("button", { name: "Clear form" }).click();
   await expect(forms(page).getByLabel("Name")).toHaveValue("");
   await expect(forms(page).locator(".lui-file__list")).toHaveCount(0);

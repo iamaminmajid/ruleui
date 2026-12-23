@@ -1,6 +1,6 @@
 # Light UI
 
-A small black and white React library: 14 components, one stylesheet, no dependencies beyond React. The name is provisional.
+A small black and white React library: 48 components, one stylesheet, no dependencies beyond React. The name is provisional.
 
 ## Use
 
@@ -21,7 +21,16 @@ The library names Inter and JetBrains Mono but does not load them. Load them in 
 
 ## Components
 
-`Button` `CodeBlock` `Cursor` `Dialog` `Figure` `FilterPills` `Footer` `Header` `Label` `RowList` (with `Row`) `SectionHead` `Tabs` `Tag` `TextLink`
+| Area | Components |
+| --- | --- |
+| Basics | `Button` `CodeBlock` `Cursor` `Dialog` `Figure` `FilterPills` `Footer` `Header` `Label` `RowList` (with `Row`) `SectionHead` `Tabs` `Tag` `TextLink` |
+| Forms | `Field` `TextInput` `TextArea` `Select` `NumberInput` `FileInput` `Combobox` `DatePicker` |
+| Choices | `Checkbox` `RadioGroup` `Switch` `Range` |
+| Overlays and feedback | `Popover` `Tooltip` `Menu` `Toast` `Alert` `Drawer` `ProgressBar` `Meter` `Spinner` `Skeleton` |
+| Page | `Ticker` `Rail` `Terminal` `Card` `Stat` `OutlineText` |
+| Data | `Table` `Accordion` `Pagination` `CheckList` `Steps` `UnitGrid` |
+
+Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`.
 
 Props are documented in each file in `src/components`. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
 
@@ -32,7 +41,7 @@ Needs Node 22.12 or later (`nvm use`) and Google Chrome for the tests.
 ```bash
 npm install
 npm run dev           # demo at http://localhost:5199, add ?look=ink for the other look
-npm test              # keyboard, contrast, motion and layout checks
+npm test              # all browser tests: keyboard, contrast, motion and layout checks
 npm run test:install  # installs the package in fresh Next.js and Vite apps
 npm run build         # writes dist/
 ```

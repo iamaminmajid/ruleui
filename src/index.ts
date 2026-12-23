@@ -2,6 +2,7 @@ export { Button, type ButtonProps } from "./components/Button.js";
 export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock.js";
 export { Cursor, type CursorProps } from "./components/Cursor.js";
 export { Dialog, type DialogProps } from "./components/Dialog.js";
+export { Drawer, type DrawerProps } from "./components/Drawer.js";
 export { Figure, type FigureProps } from "./components/Figure.js";
 export { FilterPills, type FilterOption, type FilterPillsProps } from "./components/FilterPills.js";
 export { Footer } from "./components/Footer.js";

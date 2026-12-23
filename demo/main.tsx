@@ -44,7 +44,7 @@ function App() {
       />
       <main>
         <section className="hero" id="top">
-          <Label as="p" quiet>14 components, two looks</Label>
+          <Label as="p" quiet>48 components, two looks</Label>
           <h1>Light UI.</h1>
           <p className="lead">A small black and white React library. Switch the look to compare.</p>
           <FilterPills label="Look" options={LOOKS} value={look} onChange={setLook} />

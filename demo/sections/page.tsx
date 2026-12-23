@@ -6,7 +6,8 @@ export default function PageDemo() {
     <>
       <Rail brand="light ui" brandHref="#top" sections={[
         { id: "actions", label: "Actions" }, { id: "lists", label: "Lists" }, { id: "tabs", label: "Tabs" },
-        { id: "figures", label: "Figures and code" }, { id: "page", label: "Page" },
+        { id: "figures", label: "Figures and code" }, { id: "choices", label: "Choices" }, { id: "data", label: "Data" },
+        { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" },
       ]} />
       <section className="block" id="page">
         <SectionHead label="Page" title={<>Big words <OutlineText>and numbers.</OutlineText></>} />

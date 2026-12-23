@@ -24,8 +24,8 @@ test("rail follows the scroll, names its links and hides on phones", async ({ pa
   await link("03 Tabs").click();
   await expect(link("03 Tabs")).toHaveAttribute("aria-current", "location");
   // Other demo sections may follow this one, so scroll to it first.
-  await link("05 Page").click();
-  await expect(link("05 Page")).toHaveAttribute("aria-current", "location");
+  await link("09 Page").click();
+  await expect(link("09 Page")).toHaveAttribute("aria-current", "location");
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await expect(page.locator(".lui-rail__percent")).toHaveText("100%");
   await link("02 Lists").focus();

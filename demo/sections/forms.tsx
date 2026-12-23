@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Field, FileInput, NumberInput, SectionHead, Select, TextArea, TextInput } from "light-ui";
+import { Button, Checkbox, Field, FileInput, NumberInput, RadioGroup, Range, SectionHead, Select, TextArea, TextInput } from "light-ui";
 
 export default function Forms() {
   const [email, setEmail] = useState("amin@");
@@ -8,7 +8,7 @@ export default function Forms() {
   const wrong = !/^\S+@\S+\.\S+$/.test(email);
   return (
     <section className="block" id="forms">
-      <SectionHead index="05" label="Forms" title={<>Boxes for <em>words and files.</em></>}>
+      <SectionHead label="Forms" title={<>Boxes for <em>words and files.</em></>}>
         <form
           className="stack"
           onSubmit={(e) => {
@@ -26,6 +26,12 @@ export default function Forms() {
             <Field label="Pack"><Select name="pack" placeholder="Choose a pack" options={["Invoices", "Lab reports", { value: "own", label: "Your domain" }]} /></Field>
             <Field label="Seats"><NumberInput name="seats" min={1} max={4} value={seats} onChange={(e) => setSeats(e.target.value)} unit="people" /></Field>
             <Field label="Plan" disabled><TextInput name="plan" defaultValue="Free" /></Field>
+          </div>
+          <div className="pair">
+            <Field group label="Delivery" required error="Pick one."><RadioGroup name="delivery" options={[{ value: "mail", label: "Mail" }, { value: "link", label: "Link" }]} /></Field>
+            <Field group label="Budget" hint="In euros."><Range name="budget" defaultValue={[20, 60]} /></Field>
+            <Field label="Discount"><Range name="discount" defaultValue={10} /></Field>
+            <Field label="Terms" error="Accept these first."><Checkbox name="terms" /></Field>
           </div>
           <Field label="Message" hint="A few lines are enough."><TextArea name="message" /></Field>
           <Field label="Contract"><FileInput name="contract" accept=".pdf,image/*" /></Field>
