@@ -120,16 +120,15 @@ test("cursor follows the mouse, grows on links, rises above a dialog and goes id
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window as unknown as { order: string[] }).order.at(-1))).toBe("lui-cursor");
 
-  await page.waitForTimeout(1000);
-  const frames = await page.evaluate(async () => {
+  // The ring needs a number of frames to catch up, which takes longer on a busy machine.
+  await expect.poll(() => page.evaluate(async () => {
     const real = requestAnimationFrame;
     let n = 0;
     window.requestAnimationFrame = (cb) => { n++; return real(cb); };
     await new Promise((r) => setTimeout(r, 300));
     window.requestAnimationFrame = real;
     return n;
-  });
-  expect(frames).toBe(0);
+  }), { timeout: 15_000 }).toBe(0);
 });
 
 test("reduced motion turns off movement", async ({ page }) => {

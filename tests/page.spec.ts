@@ -41,6 +41,7 @@ test("terminal types when seen, without changing height", async ({ page }) => {
   const terminal = page.locator(".lui-terminal");
   const rest = terminal.locator(".lui-terminal__rest");
   await expect(rest).toContainText("ingest ./docs");
+  await page.evaluate(async () => { await document.fonts.ready; }); // A late font changes the height.
   const before = (await terminal.boundingBox())!.height;
   await terminal.scrollIntoViewIfNeeded();
   await expect(rest).toHaveText("", { timeout: 15_000 });

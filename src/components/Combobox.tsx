@@ -146,27 +146,35 @@ export function Combobox({ options, value, defaultValue = "", onChange, name, em
         {name && <input type="hidden" name={name} value={picked} disabled={props.disabled} />}
       </div>
       {/* Pressing the list must not take focus from the input. */}
-      <div ref={panel} popover="manual" className={cls("popover", "combobox__panel")} onMouseDown={(e) => e.preventDefault()}>
-        <div role="listbox" id={`${uid}list`} aria-label="Options">
-          {shown.map((o, i) => (
-            <div
-              key={o.value}
-              id={`${uid}${i}`}
-              role="option"
-              aria-selected={o.value === picked}
-              aria-disabled={o.disabled}
-              data-active={i === active}
-              className={cls("combobox__option")}
-              onMouseMove={() => { if (!o.disabled && i !== active) setActive(i); }}
-              onClick={() => { if (!o.disabled) pick(o.value); }}
-            >
-              <span>{text(o)}</span>
-              {o.meta && <span className={cls("combobox__meta")}>{o.meta}</span>}
-            </div>
-          ))}
-        </div>
-        <p role="status" className={cls("combobox__empty")}>{open && !shown.length ? emptyText : ""}</p>
+      <div
+        ref={panel}
+        popover="manual"
+        role="listbox"
+        id={`${uid}list`}
+        aria-label="Options"
+        className={cls("popover", "combobox__panel")}
+        onMouseDown={(e) => e.preventDefault()}
+      >
+        {shown.map((o, i) => (
+          <div
+            key={o.value}
+            id={`${uid}${i}`}
+            role="option"
+            aria-selected={o.value === picked}
+            aria-disabled={o.disabled}
+            data-active={i === active}
+            className={cls("combobox__option")}
+            onMouseMove={() => { if (!o.disabled && i !== active) setActive(i); }}
+            onClick={() => { if (!o.disabled) pick(o.value); }}
+          >
+            <span>{text(o)}</span>
+            {o.meta && <span className={cls("combobox__meta")}>{o.meta}</span>}
+          </div>
+        ))}
+        {!shown.length && <p aria-hidden="true" className={cls("combobox__empty")}>{emptyText}</p>}
       </div>
+      {/* A list may only hold options, so screen readers get this message from outside it. */}
+      <span role="status" className={cls("combobox__status")}>{open && !shown.length ? emptyText : ""}</span>
     </>
   );
 }

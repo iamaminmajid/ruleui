@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const pickers = (page: Page) => page.locator("#pickers");
-const day = (page: Page, name: string) => pickers(page).getByRole("button", { name, exact: true });
+// Browsers differ on the comma after the weekday.
+const day = (page: Page, name: string) => pickers(page).getByRole("button", { name: new RegExp(`^${name.replace(" ", ",? ")}$`) });
 const save = async (page: Page) => {
   await pickers(page).getByRole("button", { name: "Save" }).click();
   return pickers(page).getByTestId("picked");
@@ -68,6 +69,7 @@ test("calendar moves by day, week and month, stays in range and fills the field"
   const field = pickers(page).getByLabel("Start date");
   const open = () => pickers(page).getByRole("button", { name: "Calendar" }).click();
   await open();
+  await expect(day(page, "Tuesday 31 March 2026")).toBeFocused();
   await page.keyboard.press("PageDown"); // 31 March has no match in April.
   await expect(day(page, "Thursday 30 April 2026")).toBeFocused();
   await page.keyboard.press("ArrowRight");

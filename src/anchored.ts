@@ -75,12 +75,16 @@ export function useAnchored(
     // Runs after layout and before paint, so it also places the panel in the frame where it opens.
     const sizes = new ResizeObserver(() => update());
     sizes.observe(el);
+    // Places it first in that same frame. Shrinking a tall panel inside the observer makes the browser report an error.
+    const opening = (e: Event) => { if (e.target === el && (e as ToggleEvent).newState === "open") requestAnimationFrame(() => update()); };
+    el.addEventListener("beforetoggle", opening);
     if (open) {
       addEventListener("scroll", update, { capture: true, passive: true });
       addEventListener("resize", update);
     }
     return () => {
       sizes.disconnect();
+      el.removeEventListener("beforetoggle", opening);
       removeEventListener("scroll", update, { capture: true });
       removeEventListener("resize", update);
     };
