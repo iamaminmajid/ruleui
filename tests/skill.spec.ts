@@ -1,14 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("the skill commands follow the tab and can be copied", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
-  const section = page.locator("#skill");
-  await expect(section.getByText(".claude/skills").first()).toBeVisible();
-  await section.getByRole("tab", { name: "Cursor and Codex" }).click();
-  await section.getByRole("button", { name: "Copy commands" }).click();
-  await expect(page.getByText("Commands copied")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "npm install ruleui\nmkdir -p .agents/skills\ncp -R node_modules/ruleui/skills/ruleui .agents/skills/",
-  );
-});
+const COMMANDS = [
+  { place: "#top", name: "install command", code: "npm install ruleui" },
+  { place: "#skill", name: "skill command", code: "npx skills add iamaminmajid/ruleui" },
+];
+
+for (const { place, name, code } of COMMANDS) {
+  test(`the ${name} is shown and can be copied`, async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+    await expect(page.locator(place).getByText(code, { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: `Copy ${name}` }).click();
+    await expect(page.getByText("Command copied")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
+  });
+}

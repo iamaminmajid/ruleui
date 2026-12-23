@@ -42,15 +42,13 @@ Your editor shows what each prop does, and `node_modules/ruleui/dist/docs` has a
 
 ## Use it with a coding tool
 
-The package includes a skill that teaches a coding tool to set up Rule UI, choose components and check the result. For Claude Code, run this in your project folder:
+One command adds a skill that teaches your coding tool to set up Rule UI, choose components and check the result. Run it in your project folder:
 
 ```bash
-npm install ruleui
-mkdir -p .claude/skills
-cp -R node_modules/ruleui/skills/ruleui .claude/skills/
+npx skills add iamaminmajid/ruleui
 ```
 
-For Cursor and Codex, use `.agents/skills` in place of `.claude/skills`. Run the last line again after an upgrade.
+It works with Claude Code, Cursor, Codex and others. Run `npx skills update` to get a newer version.
 
 Without the skill, point the tool at the docs from your site's `AGENTS.md` or `CLAUDE.md`:
 

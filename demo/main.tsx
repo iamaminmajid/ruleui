@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   Button, CodeBlock, Cursor, Dialog, Figure, FilterPills, Footer, Header, Label, Row, RowList, SectionHead, Tabs, Tag, TextLink,
 } from "ruleui";
+import Command from "./command.js";
 import "ruleui/styles.css";
 import "./demo.css";
 
@@ -47,6 +48,7 @@ function App() {
           <Label as="p" quiet>48 components, two looks</Label>
           <h1>Rule UI.</h1>
           <p className="lead">A small black and white React library. Switch the look to compare.</p>
+          <Command name="install command" code="npm install ruleui" />
           <FilterPills label="Look" options={LOOKS} value={look} onChange={setLook} />
         </section>
 
