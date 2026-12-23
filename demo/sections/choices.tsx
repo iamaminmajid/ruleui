@@ -11,7 +11,7 @@ export default function Choices() {
 
   return (
     <section className="block" id="choices">
-      <SectionHead label="Choices" title={<>Tick, pick, <em>switch and drag.</em></>}>
+      <SectionHead index="05" label="Choices" title={<>Tick, pick, <em>switch and drag.</em></>}>
         <form className="stack" aria-label="Choices" onSubmit={(e) => e.preventDefault()}>
           <div className="pair">
             <div>

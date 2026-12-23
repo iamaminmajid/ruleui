@@ -8,7 +8,7 @@ export default function Forms() {
   const wrong = !/^\S+@\S+\.\S+$/.test(email);
   return (
     <section className="block" id="forms">
-      <SectionHead label="Forms" title={<>Boxes for <em>words and files.</em></>}>
+      <SectionHead index="07" label="Forms" title={<>Boxes for <em>words and files.</em></>}>
         <form
           className="stack"
           onSubmit={(e) => {

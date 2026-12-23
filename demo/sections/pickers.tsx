@@ -9,7 +9,7 @@ export default function Pickers() {
   const [sent, setSent] = useState("");
   return (
     <section className="block" id="pickers">
-      <SectionHead label="Pickers" title={<>Search it, date it, <em>slide it in.</em></>}>
+      <SectionHead index="10" label="Pickers" title={<>Search it, date it, <em>slide it in.</em></>}>
         <form
           className="stack"
           onSubmit={(e) => { e.preventDefault(); setSent([...new FormData(e.currentTarget)].map(([k, v]) => `${k}=${v}`).join("&")); }}

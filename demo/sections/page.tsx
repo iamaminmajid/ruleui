@@ -10,7 +10,7 @@ export default function PageDemo() {
         { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" },
       ]} />
       <section className="block" id="page">
-        <SectionHead label="Page" title={<>Big words <OutlineText>and numbers.</OutlineText></>} />
+        <SectionHead index="09" label="Page" title={<>Big words <OutlineText>and numbers.</OutlineText></>} />
       </section>
       <Ticker className="bleed" window tilted windowLabel="ONE CORE" windowNote="any domain plugs in" items={["Invoices", "Lab reports", "Contracts", "Your domain"]} />
       <Ticker items={["Paper", "Ink", "No colour", "No dependencies"]} separator="·" />

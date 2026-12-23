@@ -26,11 +26,11 @@ The library names Inter and JetBrains Mono but does not load them. Load them in 
 | Basics | `Button` `CodeBlock` `Cursor` `Dialog` `Figure` `FilterPills` `Footer` `Header` `Label` `RowList` (with `Row`) `SectionHead` `Tabs` `Tag` `TextLink` |
 | Forms | `Field` `TextInput` `TextArea` `Select` `NumberInput` `FileInput` `Combobox` `DatePicker` |
 | Choices | `Checkbox` `RadioGroup` `Switch` `Range` |
-| Overlays and feedback | `Popover` `Tooltip` `Menu` `Toast` `Alert` `Drawer` `ProgressBar` `Meter` `Spinner` `Skeleton` |
+| Overlays and feedback | `Popover` `Tooltip` `Menu` `Toaster` (with `toast()`) `Alert` `Drawer` `ProgressBar` `Meter` `Spinner` `Skeleton` |
 | Page | `Ticker` `Rail` `Terminal` `Card` `Stat` `OutlineText` |
 | Data | `Table` `Accordion` `Pagination` `CheckList` `Steps` `UnitGrid` |
 
-Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`.
+Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`. Mount one `Toaster` per page, then call `toast()` from anywhere.
 
 Props are documented in each file in `src/components`. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
 

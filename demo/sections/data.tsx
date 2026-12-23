@@ -15,7 +15,7 @@ export default function DataSection() {
   return (
     <>
       <section className="block" id="data">
-        <SectionHead label="Data" title={<>Rows, pages <em>and squares.</em></>}>
+        <SectionHead index="06" label="Data" title={<>Rows, pages <em>and squares.</em></>}>
           <div className="stack">
             <Table
               caption="Project archive" rows={ARCHIVE} rowKey={(r) => r.name} onRowClick={setOpen} opensDialog
