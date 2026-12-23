@@ -12,5 +12,5 @@
     "paths": { "ruleui": ["./src/index.ts"], "ruleui/styles.css": ["./src/styles.css"] },
     "types": ["react", "react-dom", "node", "vite/client"]
   },
-  "include": ["src", "demo", "tests", "playwright.config.ts"]
+  "include": ["src", "demo", "docs", "tests", "playwright.config.ts"]
 }

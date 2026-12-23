@@ -1,0 +1,7 @@
+- Import everything from `ruleui`, and `ruleui/styles.css` once for the whole site.
+- Set `data-rui="paper"` (near-black on off-white) or `data-rui="ink"` (pure black on white) on `<html>`. It also works on any wrapper.
+- Stay black and white, errors included. To change a look, override its `--rui-*` variables. Do not target `rui-` classes or write fixed colours.
+- Use a component's own props before adding CSS to it.
+- Put each form control inside a `Field`. Add `group` to the `Field` for `RadioGroup` or a two-handle `Range`.
+- Mount `Toaster` and `Cursor` once, in the layout.
+- Load Inter and JetBrains Mono yourself. The library names them but does not load them.
