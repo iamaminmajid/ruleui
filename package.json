@@ -4,6 +4,12 @@
   "description": "A small black and white React component library.",
   "license": "MIT",
   "author": "Amin Majid",
+  "homepage": "https://github.com/iamaminmajid/ruleui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamaminmajid/ruleui.git"
+  },
+  "bugs": "https://github.com/iamaminmajid/ruleui/issues",
   "keywords": [
     "react",
     "components",
