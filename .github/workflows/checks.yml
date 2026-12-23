@@ -40,4 +40,4 @@ jobs:
           cache: npm
       - run: npm ci
       # Uses the Google Chrome that comes with the runner.
-      - run: npm test
+      - run: npm test -- --reporter=github,line
