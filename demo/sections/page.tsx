@@ -1,0 +1,35 @@
+import { Card, Label, OutlineText, Rail, SectionHead, Stat, Terminal, Ticker } from "light-ui";
+import "./page.css";
+
+export default function PageDemo() {
+  return (
+    <>
+      <Rail brand="light ui" brandHref="#top" sections={[
+        { id: "actions", label: "Actions" }, { id: "lists", label: "Lists" }, { id: "tabs", label: "Tabs" },
+        { id: "figures", label: "Figures and code" }, { id: "page", label: "Page" },
+      ]} />
+      <section className="block" id="page">
+        <SectionHead label="Page" title={<>Big words <OutlineText>and numbers.</OutlineText></>} />
+      </section>
+      <Ticker className="bleed" window tilted windowLabel="ONE CORE" windowNote="any domain plugs in" items={["Invoices", "Lab reports", "Contracts", "Your domain"]} />
+      <Ticker items={["Paper", "Ink", "No colour", "No dependencies"]} separator="·" />
+      <section className="block stack">
+        <div className="pair">
+          <Card index="A" title="Accuracy targets">
+            <div className="stack">
+              <Stat value="95" unit="%" label="invoices" />
+              <Stat value="90" unit="%" label="lab reports" />
+            </div>
+          </Card>
+          <Card index="B" title="A boxed card" boxed><p className="panel-text">Any content fits here: a chart, a list or a few sentences.</p></Card>
+        </div>
+        <Terminal title="~/docs" note="sample" commands={[
+          { command: "ingest ./docs --pack invoices", output: "parsed 128 · extracted 128 · stored" },
+          { command: "eval ./labeled", output: "accuracy written to report" },
+          { command: "report", output: "0 fields got worse since last run" },
+        ]} />
+        <div><Label as="p" quiet>Hover the word</Label><p className="wordmark"><OutlineText heavy fillOnHover>light ui</OutlineText></p></div>
+      </section>
+    </>
+  );
+}
