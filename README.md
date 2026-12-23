@@ -38,7 +38,25 @@ The library names Inter and JetBrains Mono but does not load them. Load them in 
 
 Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`. Mount one `Toaster` per page, then call `toast()` from anywhere.
 
-Your editor shows what each prop does. Every component takes a `ref` except `Cursor`, and passes extra props such as `id` and `data-*` to its main element. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
+Your editor shows what each prop does, and `node_modules/ruleui/dist/docs` has a page with an example for every component. Every component takes a `ref` except `Cursor`, and passes extra props such as `id` and `data-*` to its main element. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
+
+## Use it with a coding tool
+
+The package includes a skill that teaches a coding tool to set up Rule UI, choose components and check the result. For Claude Code, run this in your project folder:
+
+```bash
+npm install ruleui
+mkdir -p .claude/skills
+cp -R node_modules/ruleui/skills/ruleui .claude/skills/
+```
+
+For Cursor and Codex, use `.agents/skills` in place of `.claude/skills`. Run the last line again after an upgrade.
+
+Without the skill, point the tool at the docs from your site's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+This site uses Rule UI. Before you change interface code, read `node_modules/ruleui/dist/docs/index.md`, then the page of each component you use.
+```
 
 ## Work on it
 
@@ -49,8 +67,10 @@ npm install
 npm run dev           # demo at http://localhost:5199, add ?look=ink for the other look
 npm test              # all browser tests: keyboard, contrast, motion and layout checks
 npm run test:install  # installs the package in fresh Next.js, React 19 and React 18 apps
-npm run build         # writes dist/
+npm run build         # writes dist/, docs included
 ```
+
+A new component needs an example in `docs/examples`, with `Area`, `Use` and `Rule` comments at the top. The build fails without one, and the tests run every example.
 
 ## Licence
 

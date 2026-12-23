@@ -7,7 +7,7 @@ export default function PageDemo() {
       <Rail brand="rule ui" brandHref="#top" sections={[
         { id: "actions", label: "Actions" }, { id: "lists", label: "Lists" }, { id: "tabs", label: "Tabs" },
         { id: "figures", label: "Figures and code" }, { id: "choices", label: "Choices" }, { id: "data", label: "Data" },
-        { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" },
+        { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" }, { id: "skill", label: "Skill" },
       ]} />
       <section className="block" id="page">
         <SectionHead index="09" label="Page" title={<>Big words <OutlineText>and numbers.</OutlineText></>} />
