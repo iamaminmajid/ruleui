@@ -13,15 +13,15 @@ export interface Placement {
 const EDGE = 8;
 
 /** Fixed position next to the anchor, kept inside the window. */
-function place(anchor: Element, panel: HTMLElement, side: "bottom" | "top", align: "start" | "center" | "end", gap: number) {
+function place(anchor: Element, panel: HTMLElement, side: "bottom" | "top", align: "start" | "center" | "end", gap: number, tallest: number) {
   const a = anchor.getBoundingClientRect();
   const { clientWidth, clientHeight } = document.documentElement;
   const room = { top: a.top - gap - EDGE, bottom: clientHeight - a.bottom - gap - EDGE };
   // Full height, even while max-height holds it back.
-  const wanted = panel.scrollHeight + panel.offsetHeight - panel.clientHeight;
+  const wanted = Math.min(panel.scrollHeight + panel.offsetHeight - panel.clientHeight, tallest);
   const other = side === "top" ? "bottom" : "top";
   const used = wanted > room[side] && room[other] > room[side] ? other : side;
-  const maxHeight = Math.max(room[used], 96);
+  const maxHeight = Math.min(Math.max(room[used], 96), tallest);
   const height = Math.min(wanted, maxHeight);
   const width = panel.offsetWidth;
   const left = { start: a.left, center: a.left + (a.width - width) / 2, end: a.right - width }[align];
@@ -47,6 +47,8 @@ export function useAnchored(
   { side = "bottom", align = "start" }: Placement,
   gap: number,
   onToggle?: (open: boolean) => void,
+  /** Height in pixels after which the panel scrolls, even with room to spare. */
+  tallest = Infinity,
 ) {
   const [open, setOpen] = useState(false);
   const latest = useRef(onToggle);
@@ -70,25 +72,32 @@ export function useAnchored(
     const update = (e?: Event) => {
       const trigger = findTrigger(wrapper.current);
       if (!trigger || !el.matches(":popover-open") || (e?.target instanceof Node && el.contains(e.target))) return;
-      place(trigger, el, side, align, gap);
+      place(trigger, el, side, align, gap, tallest);
     };
     // Runs after layout and before paint, so it also places the panel in the frame where it opens.
-    const sizes = new ResizeObserver(() => update());
+    // Placing can change the panel's own size, which the browser reports as an error while it is being observed.
+    // So stop observing, place it, and look again in the next frame.
+    let size = "", next = 0;
+    const measure = () => `${el.offsetWidth} ${el.offsetHeight}`;
+    const sizes = new ResizeObserver(() => {
+      if (measure() === size) return;
+      sizes.disconnect();
+      update();
+      size = measure();
+      next = requestAnimationFrame(() => sizes.observe(el));
+    });
     sizes.observe(el);
-    // Places it first in that same frame. Shrinking a tall panel inside the observer makes the browser report an error.
-    const opening = (e: Event) => { if (e.target === el && (e as ToggleEvent).newState === "open") requestAnimationFrame(() => update()); };
-    el.addEventListener("beforetoggle", opening);
     if (open) {
       addEventListener("scroll", update, { capture: true, passive: true });
       addEventListener("resize", update);
     }
     return () => {
       sizes.disconnect();
-      el.removeEventListener("beforetoggle", opening);
+      cancelAnimationFrame(next);
       removeEventListener("scroll", update, { capture: true });
       removeEventListener("resize", update);
     };
-  }, [wrapper, panel, side, align, gap, open]);
+  }, [wrapper, panel, side, align, gap, tallest, open]);
 
   return open;
 }

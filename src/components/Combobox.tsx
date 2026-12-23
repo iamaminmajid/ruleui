@@ -48,7 +48,7 @@ export function Combobox({ options, value, defaultValue = "", onChange, name, em
   const shown = search ? all.filter((o) => text(o).toLowerCase().includes(search)) : all;
   const usable = shown.flatMap((o, i) => (o.disabled ? [] : [i]));
 
-  useAnchored(wrapper, panel, {}, 6);
+  useAnchored(wrapper, panel, {}, 6, undefined, 300);
   useEffect(() => {
     const el = panel.current!;
     if (!open) return;
