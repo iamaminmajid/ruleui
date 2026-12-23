@@ -14,6 +14,14 @@ const PROJECTS = [
   { name: "Signal", kind: "AI", meta: "2024", text: "Search across support tickets, with cited answers." },
 ];
 
+function GitHubLogo() {
+  return (
+    <svg className="logo" viewBox="0 0 16 16" role="img" aria-label="GitHub" fill="currentColor">
+      <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656" />
+    </svg>
+  );
+}
+
 function Picture() {
   return (
     <svg viewBox="0 0 320 180" role="img" aria-label="A page with one line highlighted" fill="none" stroke="currentColor">
@@ -41,14 +49,15 @@ function App() {
       <Cursor />
       <Header
         brand="Rule UI" brandHref="#top"
-        links={[{ label: "Overview", href: "#top", current: true }, { label: "Actions", href: "#actions" }, { label: "Lists", href: "#lists" }, { label: "Tabs", href: "#tabs" }, { label: "GitHub", href: "https://github.com/iamaminmajid/ruleui", external: true }]}
+        links={[{ label: "Overview", href: "#top", current: true }, { label: "Actions", href: "#actions" }, { label: "Lists", href: "#lists" }, { label: "Tabs", href: "#tabs" }, { label: <GitHubLogo />, href: "https://github.com/iamaminmajid/ruleui", external: true }]}
       />
       <main>
         <section className="hero" id="top">
           <Label as="p" quiet>48 components, two looks</Label>
           <h1>Rule UI.</h1>
           <p className="lead">A small black and white React library. Switch the look to compare.</p>
-          <Command name="install command" code="npm install ruleui" />
+          <p className="start">Get started quickly. One command adds the library and the skill for your coding tool.</p>
+          <Command name="install command" code="npm install ruleui && npx skills add iamaminmajid/ruleui" />
           <FilterPills label="Look" options={LOOKS} value={look} onChange={setLook} />
         </section>
 
@@ -117,7 +126,7 @@ function App() {
         </section>
         {SECTIONS.map(([file, { default: Section }]) => <Section key={file} />)}
       </main>
-      <Footer className="end"><span>Rule UI</span><a href="#top">↑ back to top</a></Footer>
+      <Footer className="end"><span>Rule UI, made by <a href="https://aminmajid.com" target="_blank" rel="noopener noreferrer">Amin Majid</a></span><a href="#top">↑ back to top</a></Footer>
 
       <Dialog open={!!open} onClose={() => setOpen(null)} title={open?.name} kicker={open && `${open.kind} · ${open.meta}`}>
         <p className="panel-text">{open?.text}</p>

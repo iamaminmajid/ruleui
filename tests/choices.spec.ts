@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe.js";
 import { expect, test, type Page } from "@playwright/test";
 
 const section = (page: Page) => page.locator("#choices");

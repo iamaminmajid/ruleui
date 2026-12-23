@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe.js";
 import { expect, test } from "@playwright/test";
 
 const LAST = "0 fields got worse since last run";

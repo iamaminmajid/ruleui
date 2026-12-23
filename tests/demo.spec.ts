@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe.js";
 import { expect, test } from "@playwright/test";
 
 for (const look of ["paper", "ink"]) {
@@ -146,4 +146,10 @@ test("touch screens keep the normal cursor", async ({ browser, baseURL }) => {
   await page.goto(baseURL!);
   await expect(page.getByRole("heading", { name: "Rule UI." })).toBeVisible();
   await expect(page.locator("html")).not.toHaveClass(/rui-cursor-on/);
+});
+
+test("the header links to GitHub with its logo, and the footer credits Amin Majid", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/iamaminmajid/ruleui");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Amin Majid" }).last()).toHaveAttribute("href", "https://aminmajid.com");
 });

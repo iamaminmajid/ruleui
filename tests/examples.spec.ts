@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe.js";
 import { expect, test } from "@playwright/test";
 import { readdirSync } from "node:fs";
 

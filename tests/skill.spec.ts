@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const COMMANDS = [
-  { place: "#top", name: "install command", code: "npm install ruleui" },
+  { place: "#top", name: "install command", code: "npm install ruleui && npx skills add iamaminmajid/ruleui" },
   { place: "#skill", name: "skill command", code: "npx skills add iamaminmajid/ruleui" },
 ];
 
