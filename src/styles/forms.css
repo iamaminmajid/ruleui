@@ -1,1 +1,54 @@
 /* Forms: Field, TextInput, TextArea, Select, NumberInput, FileInput */
+:root, [data-lui] { --lui-field-line: #767676; }
+
+.lui-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; font-family: var(--lui-font-sans); color: var(--lui-fg); }
+.lui-field__label { font-family: var(--lui-font-mono); font-size: var(--lui-label-size); line-height: 1.6; letter-spacing: .02em; }
+.lui-field__hint, .lui-field__error { margin: 0; font-size: 14px; line-height: 1.5; }
+.lui-field__hint { color: var(--lui-quiet); }
+.lui-field__error-label { display: inline-block; margin-right: 4px; padding: 0 6px; background: var(--lui-fg); color: var(--lui-bg); font-family: var(--lui-font-mono); font-size: 12px; }
+
+/* The box around a control: thin line at rest, dashed while empty, thick when focused, heavy left edge when invalid. */
+.lui-box { display: flex; align-items: stretch; width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--lui-field-line); background: var(--lui-surface); color: var(--lui-fg); font-family: var(--lui-font-sans); }
+.lui-box:hover { border-color: var(--lui-fg); }
+.lui-box:has(:placeholder-shown) { border-style: dashed; }
+.lui-box:has([aria-invalid="true"]) { border: 1px solid var(--lui-fg); border-left-width: 6px; }
+.lui-box:has(.lui-box__control:focus) { border-style: solid; border-color: var(--lui-fg); outline: 2px solid var(--lui-fg); outline-offset: -2px; }
+.lui-box:has(.lui-box__control:disabled) { border: 1px solid var(--lui-line); background: var(--lui-muted-fill); }
+.lui-box__control { flex: 1; width: 100%; min-width: 0; margin: 0; padding: 10px 14px; border: 0; border-radius: 0; background: transparent; color: inherit; font: 16px/1.6 var(--lui-font-sans); letter-spacing: normal; appearance: none; }
+.lui-box__control:focus { outline: none; }
+.lui-box__control::placeholder { color: var(--lui-quiet); opacity: 1; }
+.lui-box__control:disabled { color: var(--lui-quiet); -webkit-text-fill-color: var(--lui-quiet); opacity: 1; cursor: not-allowed; }
+.lui-box__control--area { display: block; resize: vertical; field-sizing: content; min-height: 96px; max-height: 60vh; }
+.lui-box__side { display: flex; flex: none; align-items: center; font-family: var(--lui-font-mono); font-size: 13px; color: var(--lui-quiet); }
+.lui-box__side:first-child { padding-left: 14px; }
+.lui-box__side:last-child { padding-right: 14px; }
+.lui-box__control--select { padding-right: 44px; cursor: pointer; text-overflow: ellipsis; }
+.lui-box__control--select option { background: var(--lui-surface); color: var(--lui-fg); }
+.lui-box__arrow { flex: none; align-self: center; width: 44px; margin-left: -44px; font-family: var(--lui-font-mono); font-size: 14px; text-align: center; pointer-events: none; }
+.lui-box__control--number { text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; }
+.lui-box__control--number::-webkit-inner-spin-button, .lui-box__control--number::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.lui-box--number .lui-box__side { padding-right: 14px; }
+.lui-box__step { flex: none; width: 46px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 18px/1 var(--lui-font-mono); cursor: pointer; }
+.lui-box__step:first-child { border-right: 1px solid var(--lui-line); }
+.lui-box__step:last-child { border-left: 1px solid var(--lui-line); }
+.lui-box__step:hover:enabled { background: var(--lui-fg); color: var(--lui-bg); }
+.lui-box__step:disabled { color: var(--lui-quiet); cursor: not-allowed; }
+
+/* file */
+.lui-file { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; font-family: var(--lui-font-sans); color: var(--lui-fg); }
+.lui-file__drop { position: relative; display: grid; place-items: center; min-height: 112px; padding: 20px; border: 1px dashed var(--lui-fg); background: var(--lui-surface); font-size: 16px; font-weight: 500; line-height: 1.5; text-align: center; cursor: pointer; }
+.lui-file__drop:hover { background: var(--lui-muted-fill); }
+.lui-file--over .lui-file__drop { border-style: solid; background: var(--lui-fg); color: var(--lui-bg); }
+.lui-file__drop:has(:focus-visible) { outline: 2px solid var(--lui-fg); outline-offset: 3px; }
+.lui-file__drop:has([aria-invalid="true"]) { border-left: 6px solid var(--lui-fg); }
+.lui-file__drop:has(:disabled) { border-color: var(--lui-field-line); background: var(--lui-muted-fill); color: var(--lui-quiet); cursor: not-allowed; }
+/* Covers the area but stays invisible, so the browser's "please choose a file" message has a place to point. */
+.lui-file__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.lui-file__input::file-selector-button { cursor: inherit; }
+.lui-file__chosen { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; font-family: var(--lui-font-mono); font-size: 13px; line-height: 1.6; }
+.lui-file__list { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.lui-file__item { display: flex; gap: 16px; color: var(--lui-quiet); }
+.lui-file__name { min-width: 0; overflow: hidden; color: var(--lui-fg); text-overflow: ellipsis; white-space: nowrap; }
+.lui-file__clear { flex: none; margin: 0; padding: 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--lui-fg); font: inherit; cursor: pointer; }
+.lui-file__clear:hover { border-bottom-color: transparent; }
+.lui-file__clear:focus-visible { outline: 2px solid var(--lui-fg); outline-offset: 3px; }
