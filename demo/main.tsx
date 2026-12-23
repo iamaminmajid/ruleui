@@ -41,7 +41,7 @@ function App() {
       <Cursor />
       <Header
         brand="Rule UI" brandHref="#top"
-        links={[{ label: "Overview", href: "#top", current: true }, { label: "Actions", href: "#actions" }, { label: "Lists", href: "#lists" }, { label: "Tabs", href: "#tabs" }]}
+        links={[{ label: "Overview", href: "#top", current: true }, { label: "Actions", href: "#actions" }, { label: "Lists", href: "#lists" }, { label: "Tabs", href: "#tabs" }, { label: "GitHub", href: "https://github.com/iamaminmajid/ruleui", external: true }]}
       />
       <main>
         <section className="hero" id="top">
