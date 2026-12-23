@@ -1,1 +1,83 @@
 /* Overlays and feedback: Popover, Tooltip, Menu, Toast, Alert, ProgressBar, Meter, Spinner, Skeleton */
+
+/* wrapper around a trigger: no box of its own */
+.lui-anchor { display: contents; }
+
+/* popover and menu. The position is set in src/anchored.ts. */
+.lui-popover { position: fixed; inset: auto; width: max-content; min-width: 180px; max-width: min(360px, calc(100vw - 24px)); margin: 0; padding: 20px; overflow: auto; border: 1px solid var(--lui-fg); background: var(--lui-surface); color: var(--lui-body); box-shadow: 6px 6px 0 var(--lui-fg); font: 400 15px/1.55 var(--lui-font-sans); letter-spacing: normal; text-align: left; white-space: normal; }
+.lui-popover:popover-open { animation: lui-rise .16s ease-out; }
+.lui-menu { padding: 0; color: var(--lui-fg); }
+.lui-menu:focus { outline: none; }
+.lui-menu__item { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; width: 100%; margin: 0; padding: 11px 16px; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-weight: var(--lui-title-weight); letter-spacing: -.01em; text-align: left; text-decoration: none; cursor: pointer; }
+.lui-menu__item + .lui-menu__item { border-top: 1px solid var(--lui-line); }
+.lui-menu__meta { flex: none; font-family: var(--lui-font-mono); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--lui-quiet); }
+.lui-menu__item[aria-disabled="true"] { color: var(--lui-quiet); cursor: default; }
+/* The transparent outline shows up in high contrast mode, where backgrounds do not. */
+.lui-menu__item:focus { outline: 2px solid transparent; outline-offset: -4px; background: var(--lui-fg); color: var(--lui-bg); }
+.lui-menu__item:focus .lui-menu__meta, .lui-menu__item[aria-disabled="true"]:focus { color: var(--lui-quiet-on-fg); }
+
+/* tooltip */
+.lui-tooltip { position: fixed; inset: auto; width: max-content; max-width: min(280px, calc(100vw - 24px)); margin: 0; padding: 8px 10px; overflow: visible; border: 1px solid var(--lui-fg); background: var(--lui-fg); color: var(--lui-bg); font: 400 12px/1.45 var(--lui-font-mono); letter-spacing: normal; text-align: left; white-space: normal; }
+
+/* toast */
+.lui-toaster { position: fixed; inset: auto 24px 24px auto; width: max-content; max-width: min(420px, calc(100vw - 32px)); margin: 0; padding: 0; overflow: visible; border: 0; background: none; pointer-events: none; }
+.lui-toaster:popover-open { display: grid; justify-items: end; gap: 8px; }
+/* The outer line keeps it visible on top of a black area. */
+.lui-toast { display: flex; align-items: center; gap: 16px; max-width: 100%; padding: 6px 6px 6px 16px; border: 1px solid var(--lui-fg); outline: 1px solid var(--lui-bg); background: var(--lui-fg); color: var(--lui-bg); font: 400 var(--lui-label-size)/1.5 var(--lui-font-mono); letter-spacing: .02em; pointer-events: auto; animation: lui-rise .2s ease-out; }
+.lui-toast__message { flex: 1; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; }
+.lui-toast__action, .lui-toast__close { flex: none; margin: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.lui-toast__action { padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+.lui-toast__action:hover { text-decoration: none; }
+.lui-toast__close { width: 32px; height: 32px; padding: 0; }
+.lui-toast__close:hover { background: var(--lui-bg); color: var(--lui-fg); }
+.lui-toast :is(button):focus-visible { outline: 2px solid var(--lui-bg); outline-offset: -2px; }
+.lui-toast__close:hover:focus-visible { outline-color: var(--lui-fg); outline-offset: -4px; }
+
+/* alert */
+.lui-alert { padding: 18px 20px 20px; border: 1px solid var(--lui-fg); background: var(--lui-surface); color: var(--lui-body); font: 400 16px/1.55 var(--lui-font-sans); }
+/* One pixel wider, with one less inside, so the text stays put when the tone changes. */
+.lui-alert--error { padding: 16px 18px 18px; border-width: 3px; }
+.lui-alert__label { display: inline-block; padding: 0 6px; background: var(--lui-fg); color: var(--lui-bg); font: 400 12px/1.7 var(--lui-font-mono); letter-spacing: .02em; }
+.lui-alert__body { margin-top: 10px; }
+.lui-alert__title { margin: 0 0 4px; font-size: 18px; font-weight: var(--lui-title-weight); line-height: 1.35; letter-spacing: var(--lui-title-tracking); color: var(--lui-fg); }
+
+/* progress bar and meter */
+.lui-bar { --lui-hatch: linear-gradient(135deg, var(--lui-fg) 0 15%, transparent 15% 50%, var(--lui-fg) 50% 65%, transparent 65%) 0 0 / 6px 6px; font: 400 var(--lui-label-size)/1.6 var(--lui-font-mono); letter-spacing: .02em; color: var(--lui-fg); }
+.lui-bar__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-bottom: 8px; }
+.lui-bar__value { display: inline-flex; gap: 12px; font-variant-numeric: tabular-nums; color: var(--lui-quiet); }
+.lui-bar__track { position: relative; height: 4px; background: var(--lui-line); }
+.lui-bar__track--unknown { height: 10px; margin: -3px 0; border: 1px solid var(--lui-fg); background: var(--lui-hatch); animation: lui-hatch 1s linear infinite; }
+.lui-bar__fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--lui-fg); transition: width .3s var(--lui-ease); }
+.lui-meter .lui-bar__track { height: 10px; }
+.lui-meter .lui-bar__value { color: var(--lui-fg); }
+.lui-meter__note { color: var(--lui-quiet); }
+.lui-meter--worse .lui-bar__fill { border: 1px solid var(--lui-fg); background: var(--lui-hatch); }
+.lui-meter--worse .lui-meter__note { padding: 0 6px; background: var(--lui-fg); color: var(--lui-bg); }
+.lui-meter__tick { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; outline: 1px solid var(--lui-fg); background: var(--lui-bg); }
+/* One tile to the right. */
+@keyframes lui-hatch { to { background-position: 6px 0; } }
+
+/* spinner */
+.lui-spinner { display: inline-flex; align-items: center; gap: .6em; vertical-align: middle; }
+.lui-spinner__block { flex: none; width: .6em; height: 1.15em; background: currentColor; animation: lui-blink 1s steps(2) infinite; }
+.lui-spinner__label { font-family: var(--lui-font-mono); font-size: .875em; letter-spacing: .02em; }
+.lui-spinner__hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes lui-blink { 50% { opacity: .3; } }
+
+/* skeleton */
+.lui-skeleton { display: grid; gap: 12px; }
+.lui-skeleton__line, .lui-skeleton__block { display: block; height: 10px; background: var(--lui-line); animation: lui-pulse 1.6s ease-in-out infinite; }
+.lui-skeleton__line:last-child:not(:first-child) { width: 60%; }
+@keyframes lui-pulse { 50% { opacity: .5; } }
+
+@media (max-width: 640px) {
+  .lui-toaster { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lui-popover:popover-open, .lui-toast, .lui-bar__track--unknown, .lui-spinner__block, .lui-skeleton__line, .lui-skeleton__block { animation: none; }
+  .lui-bar__fill { transition: none; }
+}
+@media (forced-colors: active) {
+  .lui-bar__fill, .lui-spinner__block { background: CanvasText; }
+  .lui-bar__track, .lui-skeleton__line, .lui-skeleton__block { border: 1px solid CanvasText; }
+}
