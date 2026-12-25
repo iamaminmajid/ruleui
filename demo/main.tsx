@@ -53,7 +53,7 @@ function App() {
       />
       <main>
         <section className="hero" id="top">
-          <Label as="p" quiet>48 components, two looks</Label>
+          <Label as="p" quiet>52 components, two looks</Label>
           <h1>Rule UI.</h1>
           <p className="lead">A small black and white React library. Switch the look to compare.</p>
           <p className="start">Get started quickly. One command adds the library and the skill for your coding tool.</p>

@@ -12,17 +12,19 @@
   --rui-line: #e3e3e3;
   --rui-control-line: #d4d4d4;
   --rui-header-line: #111;
+  --rui-header-pad: 18px;
   --rui-backdrop: rgba(17, 17, 17, .55);
 
   --rui-font-sans: "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   --rui-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --rui-font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --rui-label-size: 13px;
   --rui-heading-weight: 500;
   --rui-heading-tracking: -.045em;
   --rui-title-weight: 500;
   --rui-title-tracking: -.02em;
   --rui-brand-weight: 600;
-  --rui-brand-size: 16px;
+  --rui-brand-size: 24px;
   --rui-brand-tracking: -.01em;
 
   --rui-tag-radius: 99px;
@@ -45,6 +47,7 @@
   --rui-line: #e6e6e6;
   --rui-control-line: #c4c4c4;
   --rui-header-line: #e6e6e6;
+  --rui-header-pad: 30px;
   --rui-backdrop: rgba(0, 0, 0, .55);
 
   --rui-label-size: 12px;

@@ -4,4 +4,4 @@
 - Use a component's own props before adding CSS to it.
 - Put each form control inside a `Field`. Add `group` to the `Field` for `RadioGroup` or a two-handle `Range`.
 - Mount `Toaster` and `Cursor` once, in the layout.
-- Load Inter and JetBrains Mono yourself. The library names them but does not load them.
+- Load Inter and JetBrains Mono yourself, and Source Serif 4 if you use `Prose`. The library names them but does not load them.

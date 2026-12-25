@@ -12,7 +12,7 @@ export interface CursorProps {
 }
 
 const TRAIL_MS = 380;
-const INTERACTIVE = "a, button, [role='tab'], summary, label";
+const INTERACTIVE = "a, button, [role='tab'], summary, label, input[type='range']";
 
 /**
  * Crosshair cursor. White with a difference blend, so it is black on the page and white over black.

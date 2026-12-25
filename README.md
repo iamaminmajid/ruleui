@@ -1,6 +1,6 @@
 # Rule UI
 
-A small black and white React library: 48 components, one stylesheet, no dependencies beyond React.
+A small black and white React library: 52 components, one stylesheet, no dependencies beyond React.
 
 See every component in the [live demo](https://ruleui.aminmajid.com).
 
@@ -25,7 +25,7 @@ import "ruleui/styles.css";
 
 `data-rui` works on `<html>` or on any wrapper. Set any `--rui-*` variable in your own CSS, after the import, to adjust a look. They are listed at the top of `ruleui/styles.css`.
 
-The library names Inter and JetBrains Mono but does not load them. Load them in your site, or set `--rui-font-sans` and `--rui-font-mono`.
+The library names Inter, JetBrains Mono and, for `Prose`, Source Serif 4, but does not load them. Load them in your site, or set `--rui-font-sans`, `--rui-font-mono` and `--rui-font-serif`.
 
 ## Components
 
@@ -35,12 +35,12 @@ The library names Inter and JetBrains Mono but does not load them. Load them in 
 | Forms | `Field` `TextInput` `TextArea` `Select` `NumberInput` `FileInput` `Combobox` `DatePicker` |
 | Choices | `Checkbox` `RadioGroup` `Switch` `Range` |
 | Overlays and feedback | `Popover` `Tooltip` `Menu` `Toaster` (with `toast()`) `Alert` `Drawer` `ProgressBar` `Meter` `Spinner` `Skeleton` |
-| Page | `Ticker` `Rail` `Terminal` `Card` `Stat` `OutlineText` |
+| Page | `Ticker` `Rail` `Terminal` `Card` `Stat` `OutlineText` `Timeline` `Folders` (with `Folder`) `PageHead` `Prose` |
 | Data | `Table` `Accordion` `Pagination` `CheckList` `Steps` `UnitGrid` |
 
 Put one control inside `Field` to give it a label, hint and error. For `RadioGroup` or a two-handle `Range`, add `group` to the `Field`. Mount one `Toaster` per page, then call `toast()` from anywhere.
 
-Your editor shows what each prop does, and `node_modules/ruleui/dist/docs` has a page with an example for every component. Every component takes a `ref` except `Cursor`, and passes extra props such as `id` and `data-*` to its main element. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row` and `TextLink`.
+Your editor shows what each prop does, and `node_modules/ruleui/dist/docs` has a page with an example for every component. Every component takes a `ref` except `Cursor`, and passes extra props such as `id` and `data-*` to its main element. In Next.js, pass its `Link` with `linkAs` on `Header`, or `as` on `Button`, `Row`, `Folder` and `TextLink`.
 
 ## Use it with a coding tool
 
