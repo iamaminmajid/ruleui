@@ -29,6 +29,17 @@
 .rui-rail__fill { position: absolute; top: 0; left: -1px; width: 3px; background: var(--rui-fg); }
 .rui-rail__percent { writing-mode: vertical-rl; transform: rotate(180deg); font: 10px/1.6 var(--rui-font-mono); letter-spacing: .02em; color: var(--rui-quiet); }
 
+/* expanded: the root variable grows too, so the page keeps making room */
+@media (min-width: 1000px) {
+  :root:has(.rui-rail--expanded) { --rui-rail-width: 208px; }
+  .rui-rail--expanded { align-items: stretch; box-sizing: border-box; padding: 24px 20px; }
+  .rui-rail--expanded :is(.rui-rail__brand, .rui-rail__percent) { align-self: flex-start; margin-left: 10px; writing-mode: horizontal-tb; transform: none; }
+  .rui-rail--expanded .rui-rail__nav { gap: 4px; }
+  .rui-rail--expanded .rui-rail__link { display: flex; gap: 10px; padding: 5px 10px; font-size: 12px; }
+  .rui-rail--expanded .rui-rail__label { position: static; transform: none; min-width: 0; padding: 0; background: none; color: inherit; white-space: normal; opacity: 1; }
+  .rui-rail--expanded .rui-rail__track { margin-left: 17px; }
+}
+
 /* terminal: the bar comes from the code block */
 .rui-terminal { max-width: 900px; border-color: var(--rui-fg); }
 .rui-terminal__pre { margin: 0; padding: 36px 24px; font: 15px/1.9 var(--rui-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }

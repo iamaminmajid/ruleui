@@ -4,7 +4,7 @@ import "./page.css";
 export default function PageDemo() {
   return (
     <>
-      <Rail brand="rule ui" brandHref="#top" sections={[
+      <Rail expanded brand="rule ui" brandHref="#top" sections={[
         { id: "actions", label: "Actions" }, { id: "lists", label: "Lists" }, { id: "tabs", label: "Tabs" },
         { id: "figures", label: "Figures and code" }, { id: "choices", label: "Choices" }, { id: "data", label: "Data" },
         { id: "forms", label: "Forms" }, { id: "overlays", label: "Overlays" }, { id: "page", label: "Page" }, { id: "pickers", label: "Pickers" }, { id: "site", label: "Site pieces" }, { id: "skill", label: "Skill" },

@@ -15,6 +15,8 @@ export interface RailProps extends Omit<HTMLAttributes<HTMLElement>, "children">
   /** Name that runs up the rail. */
   brand?: ReactNode;
   brandHref?: string;
+  /** Keeps the labels in view beside the numbers. Windows under 1000px wide still get the narrow rail. */
+  expanded?: boolean;
   /** Names the navigation for screen readers. */
   label?: string;
 }
@@ -23,7 +25,7 @@ export interface RailProps extends Omit<HTMLAttributes<HTMLElement>, "children">
  * Fixed bar on the left with numbered sections and scroll progress. Hidden on phones.
  * Leave room for it with padding-left: var(--rui-rail-width) on the body; the variable is 0 where the rail is hidden.
  */
-export const Rail = forwardRef<HTMLElement, RailProps>(function Rail({ sections, brand, brandHref = "/", label = "Sections", className, ...rest }, ref) {
+export const Rail = forwardRef<HTMLElement, RailProps>(function Rail({ sections, brand, brandHref = "/", expanded, label = "Sections", className, ...rest }, ref) {
   const [percent, setPercent] = useState(0);
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
   // A string, so a new array with the same ids does not restart the effect.
@@ -49,7 +51,7 @@ export const Rail = forwardRef<HTMLElement, RailProps>(function Rail({ sections,
   }, [ids]);
 
   return (
-    <aside ref={ref} className={cx(cls("rail"), className)} {...rest}>
+    <aside ref={ref} className={cx(cls("rail", expanded && "rail--expanded"), className)} {...rest}>
       {brand && <a className={cls("rail__brand")} href={brandHref}>{brand}</a>}
       <nav className={cls("rail__nav")} aria-label={label}>
         {sections.map((s, i) => (

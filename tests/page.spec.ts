@@ -36,6 +36,17 @@ test("rail follows the scroll, names its links and hides on phones", async ({ pa
   await expect(page.locator("body")).toHaveCSS("padding-left", "0px");
 });
 
+test("an expanded rail shows its names, makes room, and narrows on smaller windows", async ({ page }) => {
+  await page.goto("/");
+  const label = page.locator(".rui-rail__label").first();
+  await expect(label).toHaveCSS("opacity", "1");
+  await expect(page.locator("body")).toHaveCSS("padding-left", "208px");
+  expect((await page.locator(".rui-rail").boundingBox())!.width).toBe(208);
+  await page.setViewportSize({ width: 900, height: 800 });
+  await expect(label).toHaveCSS("opacity", "0");
+  await expect(page.locator("body")).toHaveCSS("padding-left", "72px");
+});
+
 test("terminal types when seen, without changing height", async ({ page }) => {
   await page.goto("/");
   const terminal = page.locator(".rui-terminal");
