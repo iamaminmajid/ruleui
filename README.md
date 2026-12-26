@@ -4,6 +4,11 @@ A small black and white React library: 52 components, one stylesheet, no depende
 
 See every component in the [live demo](https://ruleui.aminmajid.com).
 
+[![npm](https://img.shields.io/npm/v/ruleui)](https://www.npmjs.com/package/ruleui)
+[![downloads](https://img.shields.io/npm/dm/ruleui?style=flat-square&color=%23007a1f)](https://npmcharts.com/compare/ruleui)
+[![CI](https://github.com/iamaminmajid/ruleui/actions/workflows/checks.yml/badge.svg)](https://github.com/iamaminmajid/ruleui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/ruleui)](https://github.com/iamaminmajid/ruleui/blob/main/LICENSE)
+
 ## Use
 
 ```bash
