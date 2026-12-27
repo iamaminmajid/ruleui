@@ -1,3 +1,5 @@
+[![Rule UI, a small black and white React library](https://raw.githubusercontent.com/iamaminmajid/ruleui/main/.github/readme.png)](https://ruleui.aminmajid.com)
+
 # Rule UI
 
 A small black and white React library: 52 components, one stylesheet, no dependencies beyond React.
